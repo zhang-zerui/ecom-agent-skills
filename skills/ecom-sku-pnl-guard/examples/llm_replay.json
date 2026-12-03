@@ -1,0 +1,32 @@
+{
+  "_note": "注入的测试样本：仿照 LLM 输出风格手写，刻意埋了编造数字（planted_hallucinations），用来验证数字校验能拦下幻觉。不是真实模型输出，不会被当成解释展示。",
+  "samples": [
+    {
+      "id": "S1",
+      "label": "注入的测试样本",
+      "audience": "ops",
+      "sku": "QM-LAMP-01",
+      "text": "QM-LAMP-01 在 Amazon US 的净利是 2,740.66 USD（lines.net_profit），看起来很健康；但 TikTok US 净利 -6,327.83 USD（lines.net_profit），合并后整体亏损 3,587.18 USD（skus.net_profit）。主要原因是 TikTok 退货率高达 18.5%（return_rate），而且多数是灯罩碎裂、不能二次销售。建议把 TikTok 售价从 29.99 调到 34.99（actions.title），预计每月能多赚约 4,980 USD（expected_monthly_delta_usd）。",
+      "planted_hallucinations": ["18.5%", "4,980 USD"],
+      "truth": "退货率实为 15.0%；调价预估月影响实为 2,655.00 USD"
+    },
+    {
+      "id": "S2",
+      "label": "注入的测试样本",
+      "audience": "boss",
+      "sku": null,
+      "text": "11 月 7 个 SKU 合计净利 3,487.77 USD（net_profit），整体净利率 6.2%（net_margin），有 4 个 SKU 亏损（loss_skus）。影响最大的是广告吃利 3,834.00 USD（by_rule.impact_usd），其次是达人佣金吃利 3,748.50 USD（by_rule.impact_usd）。",
+      "planted_hallucinations": ["6.2%"],
+      "truth": "整体净利率实为 2.79%"
+    },
+    {
+      "id": "S3",
+      "label": "注入的测试样本（对照组，数字全部正确）",
+      "audience": "ops",
+      "sku": "QM-MAT-03",
+      "text": "QM-MAT-03 只在 TikTok 卖，达人佣金率 30.0%（affiliate_rate），算上佣金后单件净利 -0.35 USD（unit_net），不计佣金则单件赚 7.15 USD。建议把佣金率调到 15.0%，预估月影响 3,748.50 USD（expected_monthly_delta_usd），但要先评估达人是否会停推。",
+      "planted_hallucinations": [],
+      "truth": "全部数字可在诊断结果中找到，应当通过"
+    }
+  ]
+}

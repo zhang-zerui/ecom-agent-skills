@@ -75,6 +75,7 @@ def evaluate(pnl, diagnosis, golden, explanations=None):
             "catch_rate": (injected.get("caught", 0) / injected["total"]) if injected.get("total") else None,
             "template_paragraphs": templ.get("paragraphs", 0),
             "template_false_positives": templ.get("false_positives", 0),
+            "injected_false_positives": injected.get("false_positives", 0),
         }
 
     checks = {
@@ -89,7 +90,8 @@ def evaluate(pnl, diagnosis, golden, explanations=None):
     if guard is not None:
         need = golden["number_guard"]
         checks["guard_catch_rate"] = (guard["catch_rate"] or 0) >= need["injected_hallucinations_min_catch_rate"]
-        checks["guard_no_false_positive"] = guard["template_false_positives"] <= need["max_false_positives_on_template"]
+        checks["guard_no_false_positive"] = (guard["template_false_positives"] + guard["injected_false_positives"]
+                                              <= need["max_false_positives_on_template"])
 
     return {
         "precision": round(precision, 4),
