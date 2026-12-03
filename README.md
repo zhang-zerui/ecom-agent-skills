@@ -157,7 +157,7 @@ bash skills/ecom-sku-pnl-guard/examples/demo.sh   # 跨平台 SKU 利润体检�
 
 ## 本 fork 的改造：跨平台 SKU 利润体检
 
-> 在线看板：（部署后补）· 新技能：[`skills/ecom-sku-pnl-guard`](skills/ecom-sku-pnl-guard/SKILL.md) · 架构：[docs/architecture.md](docs/architecture.md) · 演示讲稿：[docs/interview-script.md](docs/interview-script.md)
+> 在线看板：<https://sku-pnl-guard-xstar3.vercel.app>（演示环境，模拟数据）· 新技能：[`skills/ecom-sku-pnl-guard`](skills/ecom-sku-pnl-guard/SKILL.md) · 架构：[docs/architecture.md](docs/architecture.md) · 演示讲稿：[docs/interview-script.md](docs/interview-script.md)
 
 ### 原项目已经有什么
 
