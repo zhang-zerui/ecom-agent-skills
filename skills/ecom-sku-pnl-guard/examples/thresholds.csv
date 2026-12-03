@@ -14,3 +14,4 @@ removal_fee_per_unit,1.04,移除库存单件费用（USD，示例假设）
 price_elasticity,0,价格弹性；0 表示调价后销量不变（演示口径）
 high_risk_impact_usd,1000,动作预估月影响绝对值超过此值标高风险
 min_impact_usd,50,影响金额低于此值不报
+max_price_change,0.15,单次调价上限（小数）
