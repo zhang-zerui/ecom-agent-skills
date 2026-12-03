@@ -1,0 +1,5 @@
+# 模拟数据：虚构品牌「栖木家居 Qimu Home」与虚构 SKU，不代表任何真实店铺；统计周期 2026-11
+seller_sku,region,campaign_type,cost,gross_revenue,currency
+QM-LAMP-01,US,GMV Max,3000.00,14000.00,USD
+QM-MAT-03,US,GMV Max,800.00,6000.00,USD
+QM-HOOK-05,US,GMV Max,600.00,3000.00,USD

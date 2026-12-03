@@ -1,0 +1,11 @@
+# 模拟数据：虚构品牌「栖木家居 Qimu Home」与虚构 SKU，不代表任何真实店铺；统计周期 2026-11
+tier,max_longest_in,max_median_in,max_shortest_in,max_weight_lb,weight_min_lb,weight_max_lb,fee_usd,note
+small_standard,15,12,0.75,1,0,0.5,3.20,示例假设
+small_standard,15,12,0.75,1,0.5,1,3.65,示例假设
+large_standard,18,14,8,20,0,1,4.75,示例假设
+large_standard,18,14,8,20,1,2,5.40,示例假设
+large_standard,18,14,8,20,2,3,5.85,示例假设
+large_standard,18,14,8,20,3,6,6.95,示例假设
+large_standard,18,14,8,20,6,20,8.60,示例假设
+large_bulky,59,33,33,50,0,10,9.80,示例假设
+large_bulky,59,33,33,50,10,50,14.50,示例假设

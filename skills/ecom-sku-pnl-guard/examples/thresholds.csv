@@ -1,0 +1,16 @@
+# 模拟数据：虚构品牌「栖木家居 Qimu Home」与虚构 SKU，不代表任何真实店铺；统计周期 2026-11
+key,value,说明
+acos_tolerance,0.02,ACoS 超过保本 ACoS 多少个百分点才报警（小数）
+breakeven_acos_floor,0.05,保本 ACoS 低于此值时视为毛利问题而非广告问题，不报广告规则
+target_affiliate_rate,0.15,达人佣金目标费率，用于算调整后影响
+return_rate_max,0.10,退货率上限
+unsellable_share_max,0.50,不可二次销售占退货件数比例上限
+inventory_age_days_max,365,库龄上限（天）
+storage_to_revenue_max,0.15,仓储费占收入比例上限
+fba_fee_tolerance,0.05,实扣与应收 FBA 费单件差额容差（USD）
+price_target_margin,0.10,调价建议的目标边际利润率（不含广告与仓储）
+ad_cut_ratio,0.50,降出价/暂停建议的花费削减比例
+removal_fee_per_unit,1.04,移除库存单件费用（USD，示例假设）
+price_elasticity,0,价格弹性；0 表示调价后销量不变（演示口径）
+high_risk_impact_usd,1000,动作预估月影响绝对值超过此值标高风险
+min_impact_usd,50,影响金额低于此值不报

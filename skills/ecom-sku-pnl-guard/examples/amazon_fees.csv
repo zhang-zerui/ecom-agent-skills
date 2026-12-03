@@ -1,0 +1,9 @@
+# 模拟数据：虚构品牌「栖木家居 Qimu Home」与虚构 SKU，不代表任何真实店铺；统计周期 2026-11
+sku,marketplace,length_in,width_in,height_in,weight_lb,referral_rate,fba_fee_per_unit,currency
+QM-LAMP-01,US,16,6,6,2.2,0.15,6.95,USD
+QM-RACK-02,US,14,9,3,1.6,0.15,9.80,USD
+QM-BOTTLE-04,US,10,3.5,3.5,0.9,0.15,4.75,USD
+QM-HOOK-05,US,6,4,0.7,0.3,0.15,3.20,USD
+QM-HOOK-05,UK,6,4,0.7,0.3,0.15,2.70,GBP
+QM-TRAY-06,US,17,11,2,1.9,0.15,5.85,USD
+QM-CUP-07,US,5,5,4,0.7,0.15,4.75,USD

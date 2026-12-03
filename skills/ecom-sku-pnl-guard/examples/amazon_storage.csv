@@ -1,0 +1,9 @@
+# 模拟数据：虚构品牌「栖木家居 Qimu Home」与虚构 SKU，不代表任何真实店铺；统计周期 2026-11
+sku,marketplace,monthly_storage_fee,long_term_storage_fee,on_hand_units,inventory_age_days,currency
+QM-LAMP-01,US,45.20,0.00,180,62,USD
+QM-RACK-02,US,38.60,0.00,210,48,USD
+QM-BOTTLE-04,US,22.10,0.00,260,35,USD
+QM-HOOK-05,US,6.40,0.00,300,40,USD
+QM-HOOK-05,UK,3.10,0.00,120,38,GBP
+QM-TRAY-06,US,118.50,262.00,520,412,USD
+QM-CUP-07,US,12.30,0.00,160,55,USD
