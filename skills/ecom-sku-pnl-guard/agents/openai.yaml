@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨平台 SKU 利润体检"
+  short_description: "Amazon × TikTok Shop × ERP 拼出 SKU 真实利润瀑布，诊断七类吃利问题，只出待审批工单"
+  default_prompt: "Use $ecom-sku-pnl-guard to compute cross-platform SKU profit waterfalls, diagnose profit leaks and draft approval-only action tickets."

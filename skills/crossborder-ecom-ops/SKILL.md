@@ -21,6 +21,7 @@ metadata:
 | 5 广告投放 | 投放结构、出价预算、放量节奏、止损判优 | [`ecom-ads-plan`](../ecom-ads-plan/) | 无脚本，出表格与清单 |
 | 6 PO 单制作 | 需求表 + 报价 → 采购订单 + 下单前校验 | [`ecom-po-build`](../ecom-po-build/) | `po_build.py` |
 | 7 ROI 数据复盘 | 指标核算、分组环比、归因、周报与下周动作 | [`ecom-roi-review`](../ecom-roi-review/) | `roi_review.py` |
+| 7B 跨平台 SKU 利润体检 | Amazon × TikTok Shop × ERP 拼出 SKU 真实利润瀑布，诊断七类吃利问题，只出待审批动作 | [`ecom-sku-pnl-guard`](../ecom-sku-pnl-guard/) | `sku_pnl.py` / `diagnose.py` |
 
 阶段边界与交接字段、串联顺序与并行关系见 [references/workflow-orchestration.md](references/workflow-orchestration.md)。
 

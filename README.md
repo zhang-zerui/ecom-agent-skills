@@ -36,6 +36,7 @@
 | `ecom-receipt-ledger` | 单据台账 — 手写采购/销售单据拍照进账：潦草字迹加固识别、简写标准化、历史价格库核对、自动算账与采销日结，认不准的进补拍清单、凭证照片回链 |
 | `ecom-po-build` | PO 单制作 — 采购订单生成与下单前校验：金额、MOQ、单位、币种、交期与审批阈值 |
 | `ecom-roi-review` | 数据复盘 — ROAS/ACOS/TACOS 核算、分组环比、异常归因与复盘周报 |
+| `ecom-sku-pnl-guard` | 利润体检 — Amazon × TikTok Shop × ERP 跨平台 SKU 利润瀑布、七类吃利规则诊断、待审批动作与审计（本 fork 新增） |
 
 ## 工作流分层
 
@@ -50,6 +51,7 @@
 | 增长层 | ⑤ 广告投放 | `ecom-ads-plan` | 投放结构表、出价预算表、止损判优阈值表 |
 | 履约层 | ⑥ PO 单制作 | `ecom-po-build` | PO 单、校验报告、待人工确认清单 |
 | 复盘层 | ⑦ ROI 数据复盘 | `ecom-roi-review` | 分组复盘表、环比变化、归因链与下周动作 |
+| 复盘层 | ⑦B 跨平台利润体检 | `ecom-sku-pnl-guard` | SKU 利润瀑布、隔离区、规则命中与证据、待审批动作工单、评测报告 |
 
 串联顺序：`规则 → 数据 → 选品 → 素材 → 投流 → PO → 复盘`，复盘结论回流修正下一轮的选品参数与素材方向。① 与 ② 可并行，④ 与 ⑥ 可并行；②B 单据台账是独立支线，随时可跑，产出的标准品名台账可以直接喂给 ③ 与 ⑦。完整编排说明见 [workflow-orchestration.md](skills/crossborder-ecom-ops/references/workflow-orchestration.md)。
 
@@ -127,6 +129,7 @@ bash skills/ecom-selection-profit/examples/demo.sh # 选品利润测算
 bash skills/ecom-video-creative/examples/demo.sh   # 素材分镜与前三秒检查
 bash skills/ecom-po-build/examples/demo.sh         # PO 单生成与校验
 bash skills/ecom-roi-review/examples/demo.sh       # ROI 复盘
+bash skills/ecom-sku-pnl-guard/examples/demo.sh   # 跨平台 SKU 利润体检（本 fork 新增）
 ```
 
 `demo-all.sh` **放仓库根目录、或放技能所在的那一层（`ecom-rules-fee` 这些的同级）都能跑**，它会自己认路径；两种位置都认不出时会明确告诉你脚本该放哪儿。演示脚本自己会切到所在目录，所以**从仓库根目录直接执行即可，跑完也不会改变你当前的目录**。中途有技能失败不会中断，跑完会列出哪几个没过；有失败时命令返回非零，脚本里可以直接判断。
@@ -142,6 +145,7 @@ bash skills/ecom-roi-review/examples/demo.sh       # ROI 复盘
 - **选品测算**：3 个 SKU × 5 个拉美站点 × 零售/批发 = 30 行，4 行净利为负、平均毛利率 23.8%；运费表表头上方有一行说明（「299 比索以下卖家不包邮」），用 `--freight-header-row 2` 指定表头；巴西站运费写成欧式小数 `"10,84"`，脚本读成 10.84 而不是 1084。
 - **视频素材**：7 个产品 × 7 个市场 = 14 条素材、70 行分镜，前三秒 8 条通过、6 条口播讲不完——钩子库里 H01/H03/H04/H05 的口播刻意写长了，语速拦截不是摆设；覆盖英、西、葡、越、日、泰六个目标语种，无高风险阻塞。
 - **PO 单**：5 行明细合计 42940 USD，金额不符 1 行、重复行 1 组、低于 MOQ 1 行、超审批上限 1 项，高风险 3 项。
+- **跨平台利润体检**（本 fork 新增，详见下方「本 fork 的改造」）：7 个 SKU、10 条平台线，合计净利 3,487.77 USD、4 个 SKU 亏损；埋了 6 类问题——QM-LAMP-01 亚马逊净利 +2,740.66、合并后 −3,587.18；QM-RACK-02 FBA 按大件收费（实扣 9.80 / 应收 5.85，月多收 1,975.00）；QM-MAT-03 达人佣金 30% 致单件亏损；QM-BOTTLE-04 ACoS 55.0% 远超保本 16.7%；2 行订单缺成本进隔离区；`qm-cup-07` 与 `QM-CUP-07` 只差大小写，提示确认、不自动合并。评测精确率与召回率均 100%，注入的 3 个 LLM 编造数字全部被拦。
 - **ROI 复盘**：3 个分组，ROAS 1.43、净利 -4423、保本 ROAS 2.92，4 项高风险待复核、7 项环比告警。
 - **单据台账**：8 张手写单据照片、19 行明细，入账 16 笔（隔离 3 行）、6 天日结、净收益 995。识别环节的坑是刻意埋的：1 笔金额与「数量×单价」不符、1 笔单据没写金额、1 条简写没收录、1 行疑似重复、2 张照片没归档；另有 2 笔因为置信度低于底线或带候选值被直接挡在日结之外，和低置信行、价格偏离行一起进「补拍清单」（5 行 / 4 张照片），历史价格库比出 1 笔单价偏离、2 笔未收录——每一类都有对应产物接住，且没有一笔被静默「修好」。
 
@@ -150,6 +154,50 @@ bash skills/ecom-roi-review/examples/demo.sh       # ROI 复盘
 素材 brief 支持任意目标语种：示例数据覆盖西语、葡语、越南语、日语、泰语、英语六种，内置 53 个语种的语速上限与 400+ 种语种写法（短代码 `vi-VN`、英文名 `Vietnamese`、中文名「越南语」、平台后台原生写法 `Tiếng Việt`、`日本語`、`ภาษาไทย`、`العربية` 都认）。
 
 `brief.md` 里带「本地化与语速预算」一节：逐市场给出「前 3 秒最多讲几个词 / 几个字符」，并把该语种的本地化交付清单一起列出来。语速预检会区分「还没本地化的中文草稿」和「已按目标语种写好的文案」——前者只做工作语言预检并提示预算，后者按目标语种真实上限判定，超长直接拦截。
+
+## 本 fork 的改造：跨平台 SKU 利润体检
+
+> 在线看板：（部署后补）· 新技能：[`skills/ecom-sku-pnl-guard`](skills/ecom-sku-pnl-guard/SKILL.md) · 架构：[docs/architecture.md](docs/architecture.md) · 演示讲稿：[docs/interview-script.md](docs/interview-script.md)
+
+### 原项目已经有什么
+
+- 7 个阶段技能 + 总控编排，覆盖规则费率、表格清洗、选品测算、素材、投放、PO、ROI 复盘。
+- 确定性核算脚本，只用 Python 标准库；共用 `sheetio.py` 读写 CSV / Excel。
+- 统一 JSON 输出信封（`flags / need_human_review / audit`）、风险分级、「AI 不动钱」的人机边界。
+- 示例数据里刻意埋脏数据，`demo-all.sh` 一条命令跑完。
+
+### 我补了什么
+
+| 新增 | 内容 |
+|---|---|
+| `skills/ecom-sku-pnl-guard/` | 新技能：`sku_pnl.py` 跨平台利润瀑布与隔离区；`diagnose.py` 七条利润规则与待审批动作；`explain.py` + `number_guard.py` LLM 只解释、数字逐个校验；`eval.py` + `golden/` 评测；34 个 `unittest` |
+| `web/` | Vite + React + TS + Tailwind 静态看板：总览、SKU 列表、利润瀑布（每步可追溯计算式与来源行）、假设推演、审批队列、审计日志、评测、数据来源 |
+| `docs/` | 架构图、3 分钟演示讲稿 |
+| `demo-all.sh` | 加入第 8 个技能，评测不过即判失败 |
+
+沿用原仓库的约定：同一个输出信封、`sheetio.py` 原样复用、阈值外置、脏数据隔离不丢弃、高风险只出判定与待办。原有 7 个技能的代码与示例一行未改。
+
+### 为什么补
+
+| 卖家的真实痛点 | 本 fork 的回应 |
+|---|---|
+| 现在第一看利润率而不是 GMV，但官方工具（Amazon Seller Assistant、TikTok Shop 后台 AI）只看得到本平台数据，算不出扣掉采购、头程、关税、退货、达人佣金、仓储后的跨平台真实 SKU 利润 | 三个数据源拼成一张瀑布，按「平台 × 站点」再合并到 SKU；每一步带计算式和来源行，看板上点开就能复核 |
+| 某 SKU 在亚马逊后台看着赚、加上 TikTok 达人佣金和退货整体在亏；FBA 尺寸分段被多收费没人发现 | 「看着赚其实亏」与「FBA 分段多收」是两条独立规则，示例里各埋一个，评测保证必中 |
+| 企业不敢让 AI 直接动钱，调价、停广告、清货必须先审批并留痕 | 动作只生成 `pending_approval` 工单，带可复算的预估影响；看板上批准 / 驳回 / 修改后批准都写进审计日志；LLM 只做解释，编造的数字会被拦下标红 |
+
+### 怎么跑
+
+```bash
+bash demo-all.sh                                   # 8 个技能全跑，含本技能的评测与单测
+bash skills/ecom-sku-pnl-guard/examples/demo.sh    # 只跑本技能
+
+# 可选：用 LLM 写解释（不配也能完整演示，走模板）
+DEEPSEEK_API_KEY=sk-... bash skills/ecom-sku-pnl-guard/examples/demo.sh
+
+# 看板
+cd web && npm install && npm run sync-data && npm run dev
+npm test                                           # 前端公式与 Python 对拍
+```
 
 ## 所有技能共享的约定
 
@@ -186,7 +234,8 @@ ecom-agent-skills/
     ├── ecom-video-creative/           阶段 4 视频素材（生成侧可直连 12 家视频生成接口，见 scripts/providers.json）
     ├── ecom-ads-plan/                 阶段 5 广告投放
     ├── ecom-po-build/                 阶段 6 PO 单
-    └── ecom-roi-review/               阶段 7 数据复盘
+    ├── ecom-roi-review/               阶段 7 数据复盘
+    └── ecom-sku-pnl-guard/            阶段 7B 跨平台 SKU 利润体检（本 fork 新增，看板在根目录 web/）
 ```
 
 每个阶段技能的结构一致，都是自包含的：
