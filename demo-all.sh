@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 一次跑完带演示的七个技能，看每个技能产出什么样的表格。
+# 一次跑完带演示的八个技能，看每个技能产出什么样的表格。
 #
 # 放在哪儿都能跑，两种布局都认：
 #   ① 仓库根目录——技能在 skills/ 下面（GitHub 上克隆下来的就是这样）
 #   ② 技能所在的那一层——ecom-rules-fee、ecom-data-prep 这些直接同级
 #      把这份脚本拷到 ~/.codex/skills/ 里就属于这种
 #
-# 用法：bash demo-all.sh        跑七个，逐个显示输出（默认）
+# 用法：bash demo-all.sh        跑八个，逐个显示输出（默认）
 #       bash demo-all.sh -q     只显示一行结果，输出太多时用
 # 产物写到各技能的 examples/out/ 下，都是能直接打开的 CSV 与 Excel。
 set -uo pipefail
@@ -49,10 +49,10 @@ if ! "$PY" -c 'import sys; raise SystemExit(sys.version_info < (3, 8))' 2>/dev/n
   exit 1
 fi
 
-SKILLS="ecom-rules-fee ecom-data-prep ecom-receipt-ledger ecom-selection-profit ecom-video-creative ecom-po-build ecom-roi-review"
-TOTAL=7
+SKILLS="ecom-rules-fee ecom-data-prep ecom-receipt-ledger ecom-selection-profit ecom-video-creative ecom-po-build ecom-roi-review ecom-sku-pnl-guard"
+TOTAL=8
 
-echo "用 $("$PY" --version 2>&1) 跑七个技能的演示（技能目录：$BASE/）"
+echo "用 $("$PY" --version 2>&1) 跑八个技能的演示（技能目录：$BASE/）"
 echo "产物写到各技能的 examples/out/ 下，都是能直接打开的表格。"
 echo
 

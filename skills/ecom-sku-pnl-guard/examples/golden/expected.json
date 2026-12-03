@@ -1,0 +1,32 @@
+{
+  "_note": "示例数据埋点的期望输出，手写自 references/assumptions.md 的设计，不是从脚本输出抄来的。影响金额给区间，容许口径微调。",
+  "planted": [
+    {"id": "P1", "name": "亚马逊赚、合并后亏", "rule": "looks_profitable_but_loses", "sku": "QM-LAMP-01", "impact_usd": [2500, 5000]},
+    {"id": "P2", "name": "FBA 尺寸分段被多收费", "rule": "fba_fee_overcharge", "sku": "QM-RACK-02", "impact_usd": [1500, 2500]},
+    {"id": "P3", "name": "达人佣金过高导致亏损", "rule": "affiliate_commission_loss", "sku": "QM-MAT-03", "impact_usd": [3000, 4500]},
+    {"id": "P4", "name": "广告 ACoS 远超保本线", "rule": "ad_over_breakeven", "sku": "QM-BOTTLE-04", "impact_usd": [3000, 4500]}
+  ],
+  "expected_hits": [
+    ["looks_profitable_but_loses", "QM-LAMP-01"],
+    ["return_drain", "QM-LAMP-01"],
+    ["price_below_breakeven", "QM-LAMP-01"],
+    ["fba_fee_overcharge", "QM-RACK-02"],
+    ["affiliate_commission_loss", "QM-MAT-03"],
+    ["ad_over_breakeven", "QM-BOTTLE-04"],
+    ["aged_inventory", "QM-TRAY-06"]
+  ],
+  "clean_skus": ["QM-HOOK-05", "QM-CUP-07"],
+  "quarantine": {
+    "missing_cost": [
+      {"file": "amazon_orders.csv", "sku": "QM-DESK-08"},
+      {"file": "tiktok_orders.csv", "sku": "QM-FAN-09"}
+    ],
+    "sku_case_mismatch": [
+      {"raw_sku": "qm-cup-07", "candidate": "QM-CUP-07", "rows": 2, "auto_merged": false}
+    ]
+  },
+  "number_guard": {
+    "injected_hallucinations_min_catch_rate": 1.0,
+    "max_false_positives_on_template": 0
+  }
+}
