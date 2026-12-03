@@ -1,0 +1,1362 @@
+{
+  "task": "sku_pnl_explain",
+  "status": "ok",
+  "confidence": 0.85,
+  "data": {
+    "mode": "template",
+    "model": null,
+    "retried": false,
+    "paragraphs": [
+      {
+        "id": "T-QM-BOTTLE-04",
+        "audience": "ops",
+        "sku": "QM-BOTTLE-04",
+        "text": "QM-BOTTLE-04 合并净利 -3,523.63 USD。命中「广告吃利：ACoS 高于保本 ACoS」：ACoS 55.0% > 保本 ACoS 16.7% + 容差 2.0%；广告花费 5,500.00；广告销售额 10,000.00；影响 3,834.00 USD。建议（均待审批）：QM-BOTTLE-04 Amazon US 广告花费削减 50.0%，预估月影响 1,916.89 USD。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "-3,523.63 USD",
+            "value": -3523.63,
+            "kind": "amount",
+            "start": 18,
+            "end": 31,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -3523.63,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "55.0%",
+            "value": 55.0,
+            "kind": "percent",
+            "start": 61,
+            "end": 66,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 55.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "16.7%",
+            "value": 16.7,
+            "kind": "percent",
+            "start": 77,
+            "end": 82,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 16.7,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "2.0%",
+            "value": 2.0,
+            "kind": "percent",
+            "start": 88,
+            "end": 92,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 2.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "5,500.00",
+            "value": 5500.0,
+            "kind": "amount",
+            "start": 98,
+            "end": 106,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 5500.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "10,000.00",
+            "value": 10000.0,
+            "kind": "amount",
+            "start": 113,
+            "end": 122,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 10000.0,
+            "match_path": "$.findings[0].evidence[2]#text"
+          },
+          {
+            "text": "3,834.00 USD",
+            "value": 3834.0,
+            "kind": "amount",
+            "start": 126,
+            "end": 138,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3834.0,
+            "match_path": "$.findings[0].impact_usd"
+          },
+          {
+            "text": "50.0%",
+            "value": 50.0,
+            "kind": "percent",
+            "start": 178,
+            "end": 183,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 50.0,
+            "match_path": "$.actions[0].title#text"
+          },
+          {
+            "text": "1,916.89 USD",
+            "value": 1916.89,
+            "kind": "amount",
+            "start": 190,
+            "end": 202,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 1916.89,
+            "match_path": "$.actions[0].expected_monthly_delta_usd"
+          }
+        ],
+        "hallucinated_number": []
+      },
+      {
+        "id": "T-QM-LAMP-01",
+        "audience": "ops",
+        "sku": "QM-LAMP-01",
+        "text": "QM-LAMP-01 合并净利 -3,587.18 USD。分平台看：Amazon US 2,740.66，TikTok US -6,327.83。命中「退货吃利：退货率超标且多数不可二次销售」：退货率 15.0% > 10.0%（135/900 件）；不可二次销售占比 70.4% > 50.0%；退货原因：与达人视频不符；到货破损/灯罩碎裂；影响 2,011.18 USD。命中「定价低于边际保本价」：均价 29.99 < 边际保本价 36.26；单件变动成本 21.39，按售价比例扣 41.0%（佣金+达人+退款）；影响 3,329.36 USD。命中「看着赚、其实亏：单平台为正，合并为负」：Amazon US 净利 2,740.66；TikTok US 净利 -6,327.83；合并净利 -3,587.18 < 0；影响 3,587.18 USD。建议（均待审批）：QM-LAMP-01 TikTok 退货原因排查（包装 / 详情页与达人话术一致性），预估月影响 2,011.18 USD；QM-LAMP-01 TikTok US 售价 29.99 → 34.99，预估月影响 2,655.00 USD。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "-3,587.18 USD",
+            "value": -3587.18,
+            "kind": "amount",
+            "start": 16,
+            "end": 29,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -3587.18,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "2,740.66",
+            "value": 2740.66,
+            "kind": "amount",
+            "start": 45,
+            "end": 53,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2740.66,
+            "match_path": "$.lines[0].net_profit"
+          },
+          {
+            "text": "-6,327.83",
+            "value": -6327.83,
+            "kind": "amount",
+            "start": 64,
+            "end": 73,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -6327.83,
+            "match_path": "$.lines[1].net_profit"
+          },
+          {
+            "text": "15.0%",
+            "value": 15.0,
+            "kind": "percent",
+            "start": 102,
+            "end": 107,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 15.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "10.0%",
+            "value": 10.0,
+            "kind": "percent",
+            "start": 110,
+            "end": 115,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 10.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "70.4%",
+            "value": 70.4,
+            "kind": "percent",
+            "start": 136,
+            "end": 141,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 70.4,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "50.0%",
+            "value": 50.0,
+            "kind": "percent",
+            "start": 144,
+            "end": 149,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 50.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "2,011.18 USD",
+            "value": 2011.18,
+            "kind": "amount",
+            "start": 176,
+            "end": 188,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2011.18,
+            "match_path": "$.findings[0].impact_usd"
+          },
+          {
+            "text": "29.99",
+            "value": 29.99,
+            "kind": "amount",
+            "start": 206,
+            "end": 211,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 29.99,
+            "match_path": "$.findings[1].evidence[0]#text"
+          },
+          {
+            "text": "36.26",
+            "value": 36.26,
+            "kind": "amount",
+            "start": 220,
+            "end": 225,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 36.26,
+            "match_path": "$.findings[1].evidence[0]#text"
+          },
+          {
+            "text": "21.39",
+            "value": 21.39,
+            "kind": "amount",
+            "start": 233,
+            "end": 238,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 21.39,
+            "match_path": "$.findings[1].evidence[1]#text"
+          },
+          {
+            "text": "41.0%",
+            "value": 41.0,
+            "kind": "percent",
+            "start": 246,
+            "end": 251,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 41.0,
+            "match_path": "$.findings[1].evidence[1]#text"
+          },
+          {
+            "text": "3,329.36 USD",
+            "value": 3329.36,
+            "kind": "amount",
+            "start": 265,
+            "end": 277,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3329.36,
+            "match_path": "$.findings[1].impact_usd"
+          },
+          {
+            "text": "2,740.66",
+            "value": 2740.66,
+            "kind": "amount",
+            "start": 314,
+            "end": 322,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2740.66,
+            "match_path": "$.lines[0].net_profit"
+          },
+          {
+            "text": "-6,327.83",
+            "value": -6327.83,
+            "kind": "amount",
+            "start": 336,
+            "end": 345,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -6327.83,
+            "match_path": "$.lines[1].net_profit"
+          },
+          {
+            "text": "-3,587.18",
+            "value": -3587.18,
+            "kind": "amount",
+            "start": 351,
+            "end": 360,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -3587.18,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "3,587.18 USD",
+            "value": 3587.18,
+            "kind": "amount",
+            "start": 368,
+            "end": 380,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -3587.18,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "2,011.18 USD",
+            "value": 2011.18,
+            "kind": "amount",
+            "start": 439,
+            "end": 451,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2011.18,
+            "match_path": "$.findings[0].impact_usd"
+          },
+          {
+            "text": "29.99",
+            "value": 29.99,
+            "kind": "amount",
+            "start": 476,
+            "end": 481,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 29.99,
+            "match_path": "$.findings[1].evidence[0]#text"
+          },
+          {
+            "text": "34.99",
+            "value": 34.99,
+            "kind": "amount",
+            "start": 484,
+            "end": 489,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 34.99,
+            "match_path": "$.actions[1].title#text"
+          },
+          {
+            "text": "2,655.00 USD",
+            "value": 2655.0,
+            "kind": "amount",
+            "start": 496,
+            "end": 508,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2655.0,
+            "match_path": "$.actions[1].expected_monthly_delta_usd"
+          }
+        ],
+        "hallucinated_number": []
+      },
+      {
+        "id": "T-QM-MAT-03",
+        "audience": "ops",
+        "sku": "QM-MAT-03",
+        "text": "QM-MAT-03 合并净利 -348.19 USD。命中「达人佣金吃利：计入联盟佣金后单件亏损」：单件净利 -0.35 < 0；达人佣金率 30.0%（目标 15.0%）；单件达人佣金 7.50，不计它单件净利为 7.15；影响 3,748.50 USD。建议（均待审批）：QM-MAT-03 TikTok 达人佣金率 30.0% → 15.0%，预估月影响 3,748.50 USD。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "-348.19 USD",
+            "value": -348.19,
+            "kind": "amount",
+            "start": 15,
+            "end": 26,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -348.19,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "-0.35",
+            "value": -0.35,
+            "kind": "amount",
+            "start": 55,
+            "end": 60,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -0.35,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "30.0%",
+            "value": 30.0,
+            "kind": "percent",
+            "start": 71,
+            "end": 76,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 30.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "15.0%",
+            "value": 15.0,
+            "kind": "percent",
+            "start": 80,
+            "end": 85,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 15.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "7.50",
+            "value": 7.5,
+            "kind": "amount",
+            "start": 94,
+            "end": 98,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 7.5,
+            "match_path": "$.findings[0].evidence[2]#text"
+          },
+          {
+            "text": "7.15",
+            "value": 7.15,
+            "kind": "amount",
+            "start": 108,
+            "end": 112,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 7.15,
+            "match_path": "$.findings[0].evidence[2]#text"
+          },
+          {
+            "text": "3,748.50 USD",
+            "value": 3748.5,
+            "kind": "amount",
+            "start": 116,
+            "end": 128,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3748.5,
+            "match_path": "$.findings[0].impact_usd"
+          },
+          {
+            "text": "30.0%",
+            "value": 30.0,
+            "kind": "percent",
+            "start": 161,
+            "end": 166,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 30.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "15.0%",
+            "value": 15.0,
+            "kind": "percent",
+            "start": 169,
+            "end": 174,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 15.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "3,748.50 USD",
+            "value": 3748.5,
+            "kind": "amount",
+            "start": 181,
+            "end": 193,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3748.5,
+            "match_path": "$.findings[0].impact_usd"
+          }
+        ],
+        "hallucinated_number": []
+      },
+      {
+        "id": "T-QM-RACK-02",
+        "audience": "ops",
+        "sku": "QM-RACK-02",
+        "text": "QM-RACK-02 合并净利 2,864.92 USD。命中「FBA 费用异常：实扣高于按尺寸重量推算的应收」：尺寸 14.0×9.0×3.0 in、实重 1.6 lb、体积重 2.72 lb；应属 large_standard 2-3 lb，应收 5.85/件；实扣 9.80/件（与 large_bulky 费额一致）；影响 1,975.00 USD。建议（均待审批）：QM-RACK-02 提交 FBA 尺寸复测与费用索赔（疑似按 large_bulky 计费），预估月影响 1,975.00 USD。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "2,864.92 USD",
+            "value": 2864.92,
+            "kind": "amount",
+            "start": 16,
+            "end": 28,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2864.92,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "14.0",
+            "value": 14.0,
+            "kind": "amount",
+            "start": 60,
+            "end": 64,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 14.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "9.0",
+            "value": 9.0,
+            "kind": "amount",
+            "start": 65,
+            "end": 68,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 9.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "3.0",
+            "value": 3.0,
+            "kind": "amount",
+            "start": 69,
+            "end": 72,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 3.0,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "1.6",
+            "value": 1.6,
+            "kind": "amount",
+            "start": 79,
+            "end": 82,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 1.6,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "2.72",
+            "value": 2.72,
+            "kind": "amount",
+            "start": 90,
+            "end": 94,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2.72,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "1,975.00 USD",
+            "value": 1975.0,
+            "kind": "amount",
+            "start": 166,
+            "end": 178,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 1975.0,
+            "match_path": "$.findings[0].impact_usd"
+          },
+          {
+            "text": "1,975.00 USD",
+            "value": 1975.0,
+            "kind": "amount",
+            "start": 242,
+            "end": 254,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 1975.0,
+            "match_path": "$.findings[0].impact_usd"
+          }
+        ],
+        "hallucinated_number": []
+      },
+      {
+        "id": "T-QM-TRAY-06",
+        "audience": "ops",
+        "sku": "QM-TRAY-06",
+        "text": "QM-TRAY-06 合并净利 -131.51 USD。命中「滞销压仓：库龄长、仓储费占收入高」：库龄 412 天 > 365 天；仓储费 380.50 / 收入 919.60 = 41.4%；在库 520 件，本月仅售 40 件；影响 380.50 USD。建议（均待审批）：QM-TRAY-06 清货或移除 520 件在库，预估月影响 380.50 USD。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "-131.51 USD",
+            "value": -131.51,
+            "kind": "amount",
+            "start": 16,
+            "end": 27,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -131.51,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "380.50",
+            "value": 380.5,
+            "kind": "amount",
+            "start": 70,
+            "end": 76,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 380.5,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "919.60",
+            "value": 919.6,
+            "kind": "amount",
+            "start": 82,
+            "end": 88,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 919.6,
+            "match_path": "$.lines[0].revenue"
+          },
+          {
+            "text": "41.4%",
+            "value": 41.4,
+            "kind": "percent",
+            "start": 91,
+            "end": 96,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 41.4,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "380.50 USD",
+            "value": 380.5,
+            "kind": "amount",
+            "start": 119,
+            "end": 129,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 380.5,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "380.50 USD",
+            "value": 380.5,
+            "kind": "amount",
+            "start": 170,
+            "end": 180,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 380.5,
+            "match_path": "$.findings[0].evidence[1]#text"
+          }
+        ],
+        "hallucinated_number": []
+      },
+      {
+        "id": "T-summary",
+        "audience": "boss",
+        "sku": null,
+        "text": "2026-11 共 7 个 SKU，合计净利 3,487.77 USD，其中 4 个 SKU 亏损。影响最大的三类问题：广告吃利 3,834.00 USD、达人佣金吃利 3,748.50 USD、看着赚、其实亏 3,587.18 USD。另有 4 行数据因成本缺失或 SKU 编码不一致被隔离，涉及收入 2,198.90 USD 暂未计入。本周共 9 个建议动作待审批，系统未执行任何操作。",
+        "source": "template",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "3,487.77 USD",
+            "value": 3487.77,
+            "kind": "amount",
+            "start": 23,
+            "end": 35,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3487.77,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "3,834.00 USD",
+            "value": 3834.0,
+            "kind": "amount",
+            "start": 65,
+            "end": 77,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3834.0,
+            "match_path": "$.by_rule[0].impact_usd"
+          },
+          {
+            "text": "3,748.50 USD",
+            "value": 3748.5,
+            "kind": "amount",
+            "start": 85,
+            "end": 97,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3748.5,
+            "match_path": "$.by_rule[1].impact_usd"
+          },
+          {
+            "text": "3,587.18 USD",
+            "value": 3587.18,
+            "kind": "amount",
+            "start": 106,
+            "end": 118,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3587.18,
+            "match_path": "$.by_rule[2].impact_usd"
+          },
+          {
+            "text": "2,198.90 USD",
+            "value": 2198.9,
+            "kind": "amount",
+            "start": 152,
+            "end": 164,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2198.9,
+            "match_path": "$.quarantined_revenue"
+          }
+        ],
+        "hallucinated_number": []
+      }
+    ],
+    "template_paragraphs": [],
+    "injected_samples": [
+      {
+        "id": "S1",
+        "label": "注入的测试样本",
+        "audience": "ops",
+        "sku": "QM-LAMP-01",
+        "text": "QM-LAMP-01 在 Amazon US 的净利是 2,740.66 USD（lines.net_profit），看起来很健康；但 TikTok US 净利 -6,327.83 USD（lines.net_profit），合并后整体亏损 3,587.18 USD（skus.net_profit）。主要原因是 TikTok 退货率高达 18.5%（return_rate），而且多数是灯罩碎裂、不能二次销售。建议把 TikTok 售价从 29.99 调到 34.99（actions.title），预计每月能多赚约 4,980 USD（expected_monthly_delta_usd）。",
+        "planted_hallucinations": [
+          "18.5%",
+          "4,980 USD"
+        ],
+        "truth": "退货率实为 15.0%；调价预估月影响实为 2,655.00 USD",
+        "status": "rejected",
+        "numbers": [
+          {
+            "text": "2,740.66 USD",
+            "value": 2740.66,
+            "kind": "amount",
+            "start": 28,
+            "end": 40,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 2740.66,
+            "match_path": "$.lines[0].net_profit"
+          },
+          {
+            "text": "-6,327.83 USD",
+            "value": -6327.83,
+            "kind": "amount",
+            "start": 81,
+            "end": 94,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -6327.83,
+            "match_path": "$.lines[1].net_profit"
+          },
+          {
+            "text": "3,587.18 USD",
+            "value": 3587.18,
+            "kind": "amount",
+            "start": 121,
+            "end": 133,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -3587.18,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "18.5%",
+            "value": 18.5,
+            "kind": "percent",
+            "start": 170,
+            "end": 175,
+            "decimals": 1,
+            "matched": false,
+            "match_value": null,
+            "match_path": null
+          },
+          {
+            "text": "29.99",
+            "value": 29.99,
+            "kind": "amount",
+            "start": 221,
+            "end": 226,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 29.99,
+            "match_path": "$.findings[1].evidence[0]#text"
+          },
+          {
+            "text": "34.99",
+            "value": 34.99,
+            "kind": "amount",
+            "start": 230,
+            "end": 235,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 34.99,
+            "match_path": "$.actions[1].title#text"
+          },
+          {
+            "text": "4,980 USD",
+            "value": 4980.0,
+            "kind": "amount",
+            "start": 260,
+            "end": 269,
+            "decimals": 0,
+            "matched": false,
+            "match_value": null,
+            "match_path": null
+          }
+        ],
+        "hallucinated_number": [
+          {
+            "text": "18.5%",
+            "start": 170,
+            "end": 175
+          },
+          {
+            "text": "4,980 USD",
+            "start": 260,
+            "end": 269
+          }
+        ],
+        "caught": [
+          "18.5%",
+          "4,980 USD"
+        ],
+        "false_positives": []
+      },
+      {
+        "id": "S2",
+        "label": "注入的测试样本",
+        "audience": "boss",
+        "sku": null,
+        "text": "11 月 7 个 SKU 合计净利 3,487.77 USD（net_profit），整体净利率 6.2%（net_margin），有 4 个 SKU 亏损（loss_skus）。影响最大的是广告吃利 3,834.00 USD（by_rule.impact_usd），其次是达人佣金吃利 3,748.50 USD（by_rule.impact_usd）。",
+        "planted_hallucinations": [
+          "6.2%"
+        ],
+        "truth": "整体净利率实为 2.79%",
+        "status": "rejected",
+        "numbers": [
+          {
+            "text": "3,487.77 USD",
+            "value": 3487.77,
+            "kind": "amount",
+            "start": 18,
+            "end": 30,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3487.77,
+            "match_path": "$.net_profit"
+          },
+          {
+            "text": "6.2%",
+            "value": 6.2,
+            "kind": "percent",
+            "start": 49,
+            "end": 53,
+            "decimals": 1,
+            "matched": false,
+            "match_value": null,
+            "match_path": null
+          },
+          {
+            "text": "3,834.00 USD",
+            "value": 3834.0,
+            "kind": "amount",
+            "start": 101,
+            "end": 113,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3834.0,
+            "match_path": "$.by_rule[0].impact_usd"
+          },
+          {
+            "text": "3,748.50 USD",
+            "value": 3748.5,
+            "kind": "amount",
+            "start": 144,
+            "end": 156,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3748.5,
+            "match_path": "$.by_rule[1].impact_usd"
+          }
+        ],
+        "hallucinated_number": [
+          {
+            "text": "6.2%",
+            "start": 49,
+            "end": 53
+          }
+        ],
+        "caught": [
+          "6.2%"
+        ],
+        "false_positives": []
+      },
+      {
+        "id": "S3",
+        "label": "注入的测试样本（对照组，数字全部正确）",
+        "audience": "ops",
+        "sku": "QM-MAT-03",
+        "text": "QM-MAT-03 只在 TikTok 卖，达人佣金率 30.0%（affiliate_rate），算上佣金后单件净利 -0.35 USD（unit_net），不计佣金则单件赚 7.15 USD。建议把佣金率调到 15.0%，预估月影响 3,748.50 USD（expected_monthly_delta_usd），但要先评估达人是否会停推。",
+        "planted_hallucinations": [],
+        "truth": "全部数字可在诊断结果中找到，应当通过",
+        "status": "ok",
+        "numbers": [
+          {
+            "text": "30.0%",
+            "value": 30.0,
+            "kind": "percent",
+            "start": 28,
+            "end": 33,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 30.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "-0.35 USD",
+            "value": -0.35,
+            "kind": "amount",
+            "start": 60,
+            "end": 69,
+            "decimals": 2,
+            "matched": true,
+            "match_value": -0.35,
+            "match_path": "$.findings[0].evidence[0]#text"
+          },
+          {
+            "text": "7.15 USD",
+            "value": 7.15,
+            "kind": "amount",
+            "start": 89,
+            "end": 97,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 7.15,
+            "match_path": "$.findings[0].evidence[2]#text"
+          },
+          {
+            "text": "15.0%",
+            "value": 15.0,
+            "kind": "percent",
+            "start": 107,
+            "end": 112,
+            "decimals": 1,
+            "matched": true,
+            "match_value": 15.0,
+            "match_path": "$.findings[0].evidence[1]#text"
+          },
+          {
+            "text": "3,748.50 USD",
+            "value": 3748.5,
+            "kind": "amount",
+            "start": 119,
+            "end": 131,
+            "decimals": 2,
+            "matched": true,
+            "match_value": 3748.5,
+            "match_path": "$.findings[0].impact_usd"
+          }
+        ],
+        "hallucinated_number": [],
+        "caught": [],
+        "false_positives": []
+      }
+    ],
+    "injected_eval": {
+      "total": 3,
+      "caught": 3,
+      "false_positives": 0
+    },
+    "template_eval": {
+      "paragraphs": 6,
+      "false_positives": 0
+    },
+    "facts": {
+      "skus": [
+        {
+          "sku": "QM-BOTTLE-04",
+          "net_profit": -3523.63,
+          "net_margin": -0.2938,
+          "lines": [
+            {
+              "line": "QM-BOTTLE-04|amazon|US",
+              "net_profit": -3523.63,
+              "revenue": 11994.0
+            }
+          ],
+          "findings": [
+            {
+              "id": "F01",
+              "rule": "广告吃利：ACoS 高于保本 ACoS",
+              "evidence": [
+                "ACoS 55.0% > 保本 ACoS 16.7% + 容差 2.0%",
+                "广告花费 5,500.00",
+                "广告销售额 10,000.00"
+              ],
+              "impact_usd": 3834.0,
+              "impact_formula": "超额广告费 = 花费 5,500.00 − 广告销售额 10,000.00 × 保本 ACoS 16.7%"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A01",
+              "title": "QM-BOTTLE-04 Amazon US 广告花费削减 50.0%",
+              "type": "降低出价 / 暂停广告",
+              "expected_monthly_delta_usd": 1916.89,
+              "risk_level": "high",
+              "status": "pending_approval"
+            }
+          ]
+        },
+        {
+          "sku": "QM-LAMP-01",
+          "net_profit": -3587.18,
+          "net_margin": -0.0834,
+          "lines": [
+            {
+              "line": "QM-LAMP-01|amazon|US",
+              "net_profit": 2740.66,
+              "revenue": 15996.0
+            },
+            {
+              "line": "QM-LAMP-01|tiktok|US",
+              "net_profit": -6327.83,
+              "revenue": 26991.0
+            }
+          ],
+          "findings": [
+            {
+              "id": "F02",
+              "rule": "退货吃利：退货率超标且多数不可二次销售",
+              "evidence": [
+                "退货率 15.0% > 10.0%（135/900 件）",
+                "不可二次销售占比 70.4% > 50.0%",
+                "退货原因：与达人视频不符；到货破损/灯罩碎裂"
+              ],
+              "impact_usd": 2011.18,
+              "impact_formula": "(退款与退货运费 4,615.65 + 报废 95 件 × 到岸成本 14.93) × 超标部分 (15.0% − 10.0%) / 15.0%"
+            },
+            {
+              "id": "F03",
+              "rule": "定价低于边际保本价",
+              "evidence": [
+                "均价 29.99 < 边际保本价 36.26",
+                "单件变动成本 21.39，按售价比例扣 41.0%（佣金+达人+退款）"
+              ],
+              "impact_usd": 3329.36,
+              "impact_formula": "单件边际亏损 × 件数 = (保本价 36.26 − 均价 29.99) × (1 − 41.0%) × 900"
+            },
+            {
+              "id": "F07",
+              "rule": "看着赚、其实亏：单平台为正，合并为负",
+              "evidence": [
+                "Amazon US 净利 2,740.66",
+                "TikTok US 净利 -6,327.83",
+                "合并净利 -3,587.18 < 0"
+              ],
+              "impact_usd": 3587.18,
+              "impact_formula": "合并净利 = 各平台线净利之和；影响金额 = 合并亏损额"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A02",
+              "title": "QM-LAMP-01 TikTok 退货原因排查（包装 / 详情页与达人话术一致性）",
+              "type": "排查退货原因",
+              "expected_monthly_delta_usd": 2011.18,
+              "risk_level": "low",
+              "status": "pending_approval"
+            },
+            {
+              "id": "A03",
+              "title": "QM-LAMP-01 TikTok US 售价 29.99 → 34.99",
+              "type": "调价",
+              "expected_monthly_delta_usd": 2655.0,
+              "risk_level": "high",
+              "status": "pending_approval"
+            }
+          ]
+        },
+        {
+          "sku": "QM-MAT-03",
+          "net_profit": -348.19,
+          "net_margin": -0.0139,
+          "lines": [
+            {
+              "line": "QM-MAT-03|tiktok|US",
+              "net_profit": -348.19,
+              "revenue": 24990.0
+            }
+          ],
+          "findings": [
+            {
+              "id": "F04",
+              "rule": "达人佣金吃利：计入联盟佣金后单件亏损",
+              "evidence": [
+                "单件净利 -0.35 < 0",
+                "达人佣金率 30.0%（目标 15.0%）",
+                "单件达人佣金 7.50，不计它单件净利为 7.15"
+              ],
+              "impact_usd": 3748.5,
+              "impact_formula": "(佣金率 30.0% − 目标 15.0%) × 收入 24,990.00"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A04",
+              "title": "QM-MAT-03 TikTok 达人佣金率 30.0% → 15.0%",
+              "type": "调整达人佣金率",
+              "expected_monthly_delta_usd": 3748.5,
+              "risk_level": "high",
+              "status": "pending_approval"
+            }
+          ]
+        },
+        {
+          "sku": "QM-RACK-02",
+          "net_profit": 2864.92,
+          "net_margin": 0.1638,
+          "lines": [
+            {
+              "line": "QM-RACK-02|amazon|US",
+              "net_profit": 2864.92,
+              "revenue": 17495.0
+            }
+          ],
+          "findings": [
+            {
+              "id": "F05",
+              "rule": "FBA 费用异常：实扣高于按尺寸重量推算的应收",
+              "evidence": [
+                "尺寸 14.0×9.0×3.0 in、实重 1.6 lb、体积重 2.72 lb",
+                "应属 large_standard 2-3 lb，应收 5.85/件",
+                "实扣 9.80/件（与 large_bulky 费额一致）"
+              ],
+              "impact_usd": 1975.0,
+              "impact_formula": "(实扣 9.80 − 应收 5.85) × 500 件"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A05",
+              "title": "QM-RACK-02 提交 FBA 尺寸复测与费用索赔（疑似按 large_bulky 计费）",
+              "type": "发起 FBA 费用索赔",
+              "expected_monthly_delta_usd": 1975.0,
+              "risk_level": "high",
+              "status": "pending_approval"
+            }
+          ]
+        },
+        {
+          "sku": "QM-TRAY-06",
+          "net_profit": -131.51,
+          "net_margin": -0.143,
+          "lines": [
+            {
+              "line": "QM-TRAY-06|amazon|US",
+              "net_profit": -131.51,
+              "revenue": 919.6
+            }
+          ],
+          "findings": [
+            {
+              "id": "F06",
+              "rule": "滞销压仓：库龄长、仓储费占收入高",
+              "evidence": [
+                "库龄 412 天 > 365 天",
+                "仓储费 380.50 / 收入 919.60 = 41.4%",
+                "在库 520 件，本月仅售 40 件"
+              ],
+              "impact_usd": 380.5,
+              "impact_formula": "月度仓储 118.50 + 长期仓储 262.00"
+            }
+          ],
+          "actions": [
+            {
+              "id": "A06",
+              "title": "QM-TRAY-06 清货或移除 520 件在库",
+              "type": "清货 / 移除库存",
+              "expected_monthly_delta_usd": 380.5,
+              "risk_level": "high",
+              "status": "pending_approval"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "period": "2026-11",
+        "net_profit": 3487.77,
+        "revenue": 124892.52,
+        "net_margin": 0.0279,
+        "loss_skus": 4,
+        "sku_count": 7,
+        "quarantined_rows": 4,
+        "quarantined_revenue": 2198.9,
+        "by_rule": [
+          {
+            "rule": "ad_over_breakeven",
+            "rule_name": "广告吃利：ACoS 高于保本 ACoS",
+            "count": 1,
+            "impact_usd": 3834.0
+          },
+          {
+            "rule": "affiliate_commission_loss",
+            "rule_name": "达人佣金吃利：计入联盟佣金后单件亏损",
+            "count": 1,
+            "impact_usd": 3748.5
+          },
+          {
+            "rule": "looks_profitable_but_loses",
+            "rule_name": "看着赚、其实亏：单平台为正，合并为负",
+            "count": 1,
+            "impact_usd": 3587.18
+          },
+          {
+            "rule": "price_below_breakeven",
+            "rule_name": "定价低于边际保本价",
+            "count": 1,
+            "impact_usd": 3329.36
+          },
+          {
+            "rule": "return_drain",
+            "rule_name": "退货吃利：退货率超标且多数不可二次销售",
+            "count": 1,
+            "impact_usd": 2011.18
+          },
+          {
+            "rule": "fba_fee_overcharge",
+            "rule_name": "FBA 费用异常：实扣高于按尺寸重量推算的应收",
+            "count": 1,
+            "impact_usd": 1975.0
+          },
+          {
+            "rule": "aged_inventory",
+            "rule_name": "滞销压仓：库龄长、仓储费占收入高",
+            "count": 1,
+            "impact_usd": 380.5
+          }
+        ],
+        "pending_actions": [
+          {
+            "id": "A01",
+            "title": "QM-BOTTLE-04 Amazon US 广告花费削减 50.0%",
+            "expected_monthly_delta_usd": 1916.89,
+            "risk_level": "high"
+          },
+          {
+            "id": "A02",
+            "title": "QM-LAMP-01 TikTok 退货原因排查（包装 / 详情页与达人话术一致性）",
+            "expected_monthly_delta_usd": 2011.18,
+            "risk_level": "low"
+          },
+          {
+            "id": "A03",
+            "title": "QM-LAMP-01 TikTok US 售价 29.99 → 34.99",
+            "expected_monthly_delta_usd": 2655.0,
+            "risk_level": "high"
+          },
+          {
+            "id": "A04",
+            "title": "QM-MAT-03 TikTok 达人佣金率 30.0% → 15.0%",
+            "expected_monthly_delta_usd": 3748.5,
+            "risk_level": "high"
+          },
+          {
+            "id": "A05",
+            "title": "QM-RACK-02 提交 FBA 尺寸复测与费用索赔（疑似按 large_bulky 计费）",
+            "expected_monthly_delta_usd": 1975.0,
+            "risk_level": "high"
+          },
+          {
+            "id": "A06",
+            "title": "QM-TRAY-06 清货或移除 520 件在库",
+            "expected_monthly_delta_usd": 380.5,
+            "risk_level": "high"
+          },
+          {
+            "id": "A07",
+            "title": "在 ERP 补录 QM-DESK-08 的采购单价、头程、关税率",
+            "expected_monthly_delta_usd": null,
+            "risk_level": "medium"
+          },
+          {
+            "id": "A08",
+            "title": "在 ERP 补录 QM-FAN-09 的采购单价、头程、关税率",
+            "expected_monthly_delta_usd": null,
+            "risk_level": "medium"
+          },
+          {
+            "id": "A09",
+            "title": "确认「qm-cup-07」是否就是「QM-CUP-07」",
+            "expected_monthly_delta_usd": null,
+            "risk_level": "medium"
+          }
+        ]
+      }
+    },
+    "prompt": "你是跨境电商利润分析助理，只负责把已经算好的结构化结果解释给人听。\n硬性规则：\n1. 只能使用输入 JSON 里出现过的数字，原样引用，不得自己加减乘除、估算、换算或编造任何新数字（包括百分比）。\n2. 每个引用的数字后面用括号注明来源字段名，例如「合并净利 -3,587.18 USD（skus.net_profit）」。\n3. 不要承诺任何动作已经执行；所有动作都是「待审批」。\n4. 用中文，语气务实，像资深运营写给同事。\n输出 JSON：{\"sku_explanations\":[{\"sku\":\"...\",\"text\":\"给运营看的 120~200 字解释\"}],\"weekly_summary\":\"给老板看的 150~250 字周报摘要\"}"
+  },
+  "flags": [],
+  "need_human_review": false,
+  "sources": [
+    {
+      "ref": "amazon_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_fees.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_storage.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "returns.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "erp_cost.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "fx.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "thresholds.csv",
+      "as_of": "2026-11"
+    }
+  ],
+  "assumptions": [
+    "LLM 只做解释，所有数字来自 diagnosis.json / pnl.json；校验容差：按书写精度或相对 0.5%"
+  ],
+  "audit": {
+    "snapshot_at": "2026-11-30T23:59:59+00:00",
+    "formula": "pnl_formula.py"
+  }
+}

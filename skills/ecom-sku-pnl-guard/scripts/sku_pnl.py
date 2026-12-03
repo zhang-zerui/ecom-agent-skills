@@ -463,6 +463,18 @@ def finish_line(entry, cost, fx):
     }
 
 
+def combined_tail(items, step, total):
+    """合并瀑布的计算式尾巴：分项各自舍入后相加若与合计差 1 分，明说是舍入差。"""
+    if len(items) < 2:
+        return ""
+    signed_total = F.r2(total if step in ("revenue", "net_profit") else -total)
+    parts = sum(next(w["amount"] for w in i["waterfall"] if w["step"] == step) for i in items)
+    tail = f" = {signed_total:,.2f}"
+    if abs(parts - signed_total) >= 0.005:
+        tail += "（分项各自四舍五入，差 0.01 为舍入差）"
+    return tail
+
+
 def combine(lines):
     skus = {}
     for item in lines:
@@ -492,7 +504,10 @@ def combine(lines):
             "metrics": F.rounded(metrics),
             "waterfall": [{"step": step, "name": name,
                            "amount": F.r2(sums[step] if step in ("revenue", "net_profit") else -sums[step]),
-                           "formula": "各平台线同名项相加" if step != "net_profit" else "收入 − 以上各项"}
+                           "formula": " + ".join(
+                               f"{PLATFORM_LABEL[i['platform']]} {i['site']} {next(w['amount'] for w in i['waterfall'] if w['step'] == step):,.2f}"
+                               for i in items) + combined_tail(items, step, sums[step]),
+                           "sources": [f"平台线 {i['id']}" for i in items]}
                           for step, name in F.STEPS],
             "profitable_lines": positive,
             "looks_profitable_but_loses": bool(positive) and sums["net_profit"] < 0,

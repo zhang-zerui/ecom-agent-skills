@@ -1,0 +1,146 @@
+{
+  "task": "sku_pnl_eval",
+  "status": "ok",
+  "confidence": 0.95,
+  "data": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_positive": [
+      "ad_over_breakeven:QM-BOTTLE-04",
+      "affiliate_commission_loss:QM-MAT-03",
+      "aged_inventory:QM-TRAY-06",
+      "fba_fee_overcharge:QM-RACK-02",
+      "looks_profitable_but_loses:QM-LAMP-01",
+      "price_below_breakeven:QM-LAMP-01",
+      "return_drain:QM-LAMP-01"
+    ],
+    "false_positive": [],
+    "false_negative": [],
+    "false_alarms_on_clean_skus": [],
+    "planted": [
+      {
+        "id": "P1",
+        "name": "亚马逊赚、合并后亏",
+        "rule": "looks_profitable_but_loses",
+        "sku": "QM-LAMP-01",
+        "hit": true,
+        "impact_usd": 3587.18,
+        "expected_range": [
+          2500,
+          5000
+        ],
+        "impact_in_range": true,
+        "finding": "F07"
+      },
+      {
+        "id": "P2",
+        "name": "FBA 尺寸分段被多收费",
+        "rule": "fba_fee_overcharge",
+        "sku": "QM-RACK-02",
+        "hit": true,
+        "impact_usd": 1975.0,
+        "expected_range": [
+          1500,
+          2500
+        ],
+        "impact_in_range": true,
+        "finding": "F05"
+      },
+      {
+        "id": "P3",
+        "name": "达人佣金过高导致亏损",
+        "rule": "affiliate_commission_loss",
+        "sku": "QM-MAT-03",
+        "hit": true,
+        "impact_usd": 3748.5,
+        "expected_range": [
+          3000,
+          4500
+        ],
+        "impact_in_range": true,
+        "finding": "F04"
+      },
+      {
+        "id": "P4",
+        "name": "广告 ACoS 远超保本线",
+        "rule": "ad_over_breakeven",
+        "sku": "QM-BOTTLE-04",
+        "hit": true,
+        "impact_usd": 3834.0,
+        "expected_range": [
+          3000,
+          4500
+        ],
+        "impact_in_range": true,
+        "finding": "F01"
+      },
+      {
+        "id": "P5",
+        "name": "2 行成本缺失进隔离区",
+        "rule": "quarantine:missing_cost",
+        "hit": true,
+        "detail": [
+          "amazon_orders.csv · QM-DESK-08",
+          "tiktok_orders.csv · QM-FAN-09"
+        ]
+      },
+      {
+        "id": "P6",
+        "name": "SKU 编码大小写不一致，提示确认、不自动合并",
+        "rule": "quarantine:sku_case_mismatch",
+        "hit": true,
+        "detail": [
+          "tiktok_orders.csv 行15 · qm-cup-07 ≈ QM-CUP-07",
+          "tiktok_orders.csv 行16 · qm-cup-07 ≈ QM-CUP-07"
+        ]
+      }
+    ],
+    "quarantine": {
+      "missing_cost": [
+        "amazon_orders.csv · QM-DESK-08",
+        "tiktok_orders.csv · QM-FAN-09"
+      ],
+      "case_mismatch_rows": 2,
+      "auto_merged": false,
+      "unexpected": [],
+      "ok": true
+    },
+    "actions": {
+      "total": 9,
+      "pending_approval": 9,
+      "unsafe": []
+    },
+    "number_guard": {
+      "injected_total": 3,
+      "injected_caught": 3,
+      "catch_rate": 1.0,
+      "template_paragraphs": 6,
+      "template_false_positives": 0,
+      "injected_false_positives": 0
+    },
+    "checks": {
+      "precision_is_1": true,
+      "recall_is_1": true,
+      "planted_all_hit": true,
+      "impact_in_range": true,
+      "no_false_alarm_on_clean_skus": true,
+      "quarantine_exact": true,
+      "no_action_executed": true,
+      "guard_catch_rate": true,
+      "guard_no_false_positive": true
+    },
+    "passed": true
+  },
+  "flags": [],
+  "need_human_review": false,
+  "sources": [
+    {
+      "ref": "golden/expected.json",
+      "as_of": ""
+    }
+  ],
+  "assumptions": [],
+  "audit": {
+    "snapshot_at": "2026-12-03T21:32:57+08:00"
+  }
+}

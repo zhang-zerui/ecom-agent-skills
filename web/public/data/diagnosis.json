@@ -1,0 +1,716 @@
+{
+  "task": "sku_pnl_diagnose",
+  "status": "partial",
+  "confidence": 0.7,
+  "data": {
+    "summary": {
+      "findings": 7,
+      "actions": 9,
+      "pending_approval": 9,
+      "by_rule": [
+        {
+          "rule": "ad_over_breakeven",
+          "rule_name": "广告吃利：ACoS 高于保本 ACoS",
+          "count": 1,
+          "impact_usd": 3834.0
+        },
+        {
+          "rule": "affiliate_commission_loss",
+          "rule_name": "达人佣金吃利：计入联盟佣金后单件亏损",
+          "count": 1,
+          "impact_usd": 3748.5
+        },
+        {
+          "rule": "looks_profitable_but_loses",
+          "rule_name": "看着赚、其实亏：单平台为正，合并为负",
+          "count": 1,
+          "impact_usd": 3587.18
+        },
+        {
+          "rule": "price_below_breakeven",
+          "rule_name": "定价低于边际保本价",
+          "count": 1,
+          "impact_usd": 3329.36
+        },
+        {
+          "rule": "return_drain",
+          "rule_name": "退货吃利：退货率超标且多数不可二次销售",
+          "count": 1,
+          "impact_usd": 2011.18
+        },
+        {
+          "rule": "fba_fee_overcharge",
+          "rule_name": "FBA 费用异常：实扣高于按尺寸重量推算的应收",
+          "count": 1,
+          "impact_usd": 1975.0
+        },
+        {
+          "rule": "aged_inventory",
+          "rule_name": "滞销压仓：库龄长、仓储费占收入高",
+          "count": 1,
+          "impact_usd": 380.5
+        }
+      ],
+      "problem_skus": [
+        "QM-BOTTLE-04",
+        "QM-LAMP-01",
+        "QM-MAT-03",
+        "QM-RACK-02",
+        "QM-TRAY-06"
+      ],
+      "net_profit": 3487.77,
+      "loss_skus": 4
+    },
+    "findings": [
+      {
+        "id": "F01",
+        "rule": "ad_over_breakeven",
+        "rule_name": "广告吃利：ACoS 高于保本 ACoS",
+        "sku": "QM-BOTTLE-04",
+        "line": "QM-BOTTLE-04|amazon|US",
+        "evidence": [
+          {
+            "field": "acos",
+            "value": 0.55,
+            "threshold": 0.1866,
+            "label": "ACoS 55.0% > 保本 ACoS 16.7% + 容差 2.0%",
+            "source": "广告花费 ÷ 广告销售额"
+          },
+          {
+            "field": "advertising",
+            "value": 5500.0,
+            "label": "广告花费 5,500.00"
+          },
+          {
+            "field": "ad_sales",
+            "value": 10000.0,
+            "label": "广告销售额 10,000.00"
+          }
+        ],
+        "impact_usd": 3834.0,
+        "impact_formula": "超额广告费 = 花费 5,500.00 − 广告销售额 10,000.00 × 保本 ACoS 16.7%",
+        "level": "high",
+        "note": "",
+        "actions": [
+          "A01"
+        ]
+      },
+      {
+        "id": "F02",
+        "rule": "return_drain",
+        "rule_name": "退货吃利：退货率超标且多数不可二次销售",
+        "sku": "QM-LAMP-01",
+        "line": "QM-LAMP-01|tiktok|US",
+        "evidence": [
+          {
+            "field": "return_rate",
+            "value": 0.15,
+            "threshold": 0.1,
+            "label": "退货率 15.0% > 10.0%（135/900 件）"
+          },
+          {
+            "field": "unsellable_share",
+            "value": 0.7037,
+            "threshold": 0.5,
+            "label": "不可二次销售占比 70.4% > 50.0%"
+          },
+          {
+            "field": "reasons",
+            "value": "与达人视频不符；到货破损/灯罩碎裂",
+            "label": "退货原因：与达人视频不符；到货破损/灯罩碎裂"
+          }
+        ],
+        "impact_usd": 2011.18,
+        "impact_formula": "(退款与退货运费 4,615.65 + 报废 95 件 × 到岸成本 14.93) × 超标部分 (15.0% − 10.0%) / 15.0%",
+        "level": "high",
+        "note": "",
+        "actions": [
+          "A02"
+        ]
+      },
+      {
+        "id": "F03",
+        "rule": "price_below_breakeven",
+        "rule_name": "定价低于边际保本价",
+        "sku": "QM-LAMP-01",
+        "line": "QM-LAMP-01|tiktok|US",
+        "evidence": [
+          {
+            "field": "price",
+            "value": 29.99,
+            "threshold": 36.26,
+            "label": "均价 29.99 < 边际保本价 36.26"
+          },
+          {
+            "field": "unit_variable_cost",
+            "value": 21.39,
+            "label": "单件变动成本 21.39，按售价比例扣 41.0%（佣金+达人+退款）"
+          }
+        ],
+        "impact_usd": 3329.36,
+        "impact_formula": "单件边际亏损 × 件数 = (保本价 36.26 − 均价 29.99) × (1 − 41.0%) × 900",
+        "level": "high",
+        "note": "边际保本价不含广告与仓储",
+        "actions": [
+          "A03"
+        ]
+      },
+      {
+        "id": "F04",
+        "rule": "affiliate_commission_loss",
+        "rule_name": "达人佣金吃利：计入联盟佣金后单件亏损",
+        "sku": "QM-MAT-03",
+        "line": "QM-MAT-03|tiktok|US",
+        "evidence": [
+          {
+            "field": "unit_net",
+            "value": -0.35,
+            "threshold": 0,
+            "label": "单件净利 -0.35 < 0"
+          },
+          {
+            "field": "affiliate_rate",
+            "value": 0.3,
+            "threshold": 0.15,
+            "label": "达人佣金率 30.0%（目标 15.0%）"
+          },
+          {
+            "field": "affiliate_commission",
+            "value": 7497.0,
+            "label": "单件达人佣金 7.50，不计它单件净利为 7.15"
+          }
+        ],
+        "impact_usd": 3748.5,
+        "impact_formula": "(佣金率 30.0% − 目标 15.0%) × 收入 24,990.00",
+        "level": "high",
+        "note": "",
+        "actions": [
+          "A04"
+        ]
+      },
+      {
+        "id": "F05",
+        "rule": "fba_fee_overcharge",
+        "rule_name": "FBA 费用异常：实扣高于按尺寸重量推算的应收",
+        "sku": "QM-RACK-02",
+        "line": "QM-RACK-02|amazon|US",
+        "evidence": [
+          {
+            "field": "dimensions",
+            "value": "14.0×9.0×3.0 in, 1.6 lb",
+            "label": "尺寸 14.0×9.0×3.0 in、实重 1.6 lb、体积重 2.72 lb",
+            "source": "amazon_fees.csv 行4"
+          },
+          {
+            "field": "expected_tier",
+            "value": "large_standard",
+            "label": "应属 large_standard 2-3 lb，应收 5.85/件",
+            "source": "fba_size_tiers.csv 行7"
+          },
+          {
+            "field": "fba_fee_charged",
+            "value": 9.8,
+            "threshold": 5.85,
+            "label": "实扣 9.80/件（与 large_bulky 费额一致）",
+            "source": "amazon_fees.csv 行4"
+          }
+        ],
+        "impact_usd": 1975.0,
+        "impact_formula": "(实扣 9.80 − 应收 5.85) × 500 件",
+        "level": "medium",
+        "note": "分段费表为示例假设，索赔前以 Seller Central 当期费率与复测尺寸为准",
+        "actions": [
+          "A05"
+        ]
+      },
+      {
+        "id": "F06",
+        "rule": "aged_inventory",
+        "rule_name": "滞销压仓：库龄长、仓储费占收入高",
+        "sku": "QM-TRAY-06",
+        "line": "QM-TRAY-06|amazon|US",
+        "evidence": [
+          {
+            "field": "inventory_age_days",
+            "value": 412.0,
+            "threshold": 365.0,
+            "label": "库龄 412 天 > 365 天"
+          },
+          {
+            "field": "storage_to_revenue",
+            "value": 0.4138,
+            "threshold": 0.15,
+            "label": "仓储费 380.50 / 收入 919.60 = 41.4%"
+          },
+          {
+            "field": "on_hand_units",
+            "value": 520.0,
+            "label": "在库 520 件，本月仅售 40 件"
+          }
+        ],
+        "impact_usd": 380.5,
+        "impact_formula": "月度仓储 118.50 + 长期仓储 262.00",
+        "level": "medium",
+        "note": "",
+        "actions": [
+          "A06"
+        ]
+      },
+      {
+        "id": "F07",
+        "rule": "looks_profitable_but_loses",
+        "rule_name": "看着赚、其实亏：单平台为正，合并为负",
+        "sku": "QM-LAMP-01",
+        "line": null,
+        "evidence": [
+          {
+            "field": "net_profit[Amazon US]",
+            "value": 2740.66,
+            "label": "Amazon US 净利 2,740.66"
+          },
+          {
+            "field": "net_profit[TikTok US]",
+            "value": -6327.83,
+            "label": "TikTok US 净利 -6,327.83"
+          },
+          {
+            "field": "net_profit[合并]",
+            "value": -3587.18,
+            "threshold": 0,
+            "label": "合并净利 -3,587.18 < 0"
+          }
+        ],
+        "impact_usd": 3587.18,
+        "impact_formula": "合并净利 = 各平台线净利之和；影响金额 = 合并亏损额",
+        "level": "high",
+        "note": "单平台后台只看得到自己那条线，看不到这笔合并亏损",
+        "actions": [
+          "A02",
+          "A03"
+        ]
+      },
+      {
+        "id": "D01",
+        "rule": "data_quality",
+        "rule_name": "数据隔离：成本缺失",
+        "sku": "QM-DESK-08",
+        "line": null,
+        "evidence": [
+          {
+            "field": "quarantine",
+            "value": "SKU「QM-DESK-08」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+            "label": "SKU「QM-DESK-08」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+            "source": "amazon_orders.csv 行31"
+          }
+        ],
+        "impact_usd": null,
+        "impact_formula": "",
+        "level": "medium",
+        "note": "",
+        "actions": [
+          "A07"
+        ]
+      },
+      {
+        "id": "D02",
+        "rule": "data_quality",
+        "rule_name": "数据隔离：成本缺失",
+        "sku": "QM-FAN-09",
+        "line": null,
+        "evidence": [
+          {
+            "field": "quarantine",
+            "value": "SKU「QM-FAN-09」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+            "label": "SKU「QM-FAN-09」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+            "source": "tiktok_orders.csv 行17"
+          }
+        ],
+        "impact_usd": null,
+        "impact_formula": "",
+        "level": "medium",
+        "note": "",
+        "actions": [
+          "A08"
+        ]
+      },
+      {
+        "id": "D03",
+        "rule": "data_quality",
+        "rule_name": "数据隔离：编码大小写不一致",
+        "sku": "qm-cup-07",
+        "line": null,
+        "evidence": [
+          {
+            "field": "quarantine",
+            "value": "qm-cup-07 ≈ QM-CUP-07",
+            "label": "qm-cup-07 ≈ QM-CUP-07",
+            "source": "tiktok_orders.csv 行15；tiktok_orders.csv 行16"
+          }
+        ],
+        "impact_usd": null,
+        "impact_formula": "",
+        "level": "medium",
+        "note": "",
+        "actions": [
+          "A09"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "A01",
+        "type": "reduce_bid",
+        "type_name": "降低出价 / 暂停广告",
+        "sku": "QM-BOTTLE-04",
+        "line": "QM-BOTTLE-04|amazon|US",
+        "title": "QM-BOTTLE-04 Amazon US 广告花费削减 50.0%",
+        "params": {
+          "ad_spend_before": 5500.0,
+          "ad_spend_after": 2750.0
+        },
+        "basis": [
+          "F01"
+        ],
+        "expected_monthly_delta_usd": 1916.89,
+        "one_time_cost_usd": null,
+        "calc": "省下花费 2,750.00 − 少卖广告件数 250.1 × 单件边际贡献 3.33 = 1,916.89（假设广告件数与花费同比例变化，自然单不变）",
+        "risk_level": "high",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A02",
+        "type": "investigate_returns",
+        "type_name": "排查退货原因",
+        "sku": "QM-LAMP-01",
+        "line": "QM-LAMP-01|tiktok|US",
+        "title": "QM-LAMP-01 TikTok 退货原因排查（包装 / 详情页与达人话术一致性）",
+        "params": {
+          "reasons": [
+            "与达人视频不符",
+            "到货破损/灯罩碎裂"
+          ]
+        },
+        "basis": [
+          "F02",
+          "F07"
+        ],
+        "expected_monthly_delta_usd": 2011.18,
+        "one_time_cost_usd": null,
+        "calc": "若退货率降到 10.0%，月度可减少损失约 2,011.18（同上影响金额）",
+        "risk_level": "low",
+        "need_human_review": false,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A03",
+        "type": "reprice",
+        "type_name": "调价",
+        "sku": "QM-LAMP-01",
+        "line": "QM-LAMP-01|tiktok|US",
+        "title": "QM-LAMP-01 TikTok US 售价 29.99 → 34.99",
+        "params": {
+          "price_before": 29.99,
+          "price_after": 34.99,
+          "target_price": 43.66,
+          "capped": true
+        },
+        "basis": [
+          "F03",
+          "F07"
+        ],
+        "expected_monthly_delta_usd": 2655.0,
+        "one_time_cost_usd": null,
+        "calc": "(新价 34.99 − 原价 29.99) × 900 件 × (1 − 41.0%) = 2,655.00（价格弹性 0，即假设销量不变）；目标价 43.66 超过单次调价上限 15.0%，先调到上限，仍低于保本价，需评估是否收缩该渠道",
+        "risk_level": "high",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A04",
+        "type": "adjust_affiliate",
+        "type_name": "调整达人佣金率",
+        "sku": "QM-MAT-03",
+        "line": "QM-MAT-03|tiktok|US",
+        "title": "QM-MAT-03 TikTok 达人佣金率 30.0% → 15.0%",
+        "params": {
+          "affiliate_rate_before": 0.3,
+          "affiliate_rate_after": 0.15
+        },
+        "basis": [
+          "F04"
+        ],
+        "expected_monthly_delta_usd": 3748.5,
+        "one_time_cost_usd": null,
+        "calc": "(原佣金率 − 新佣金率) × 收入 = (30.0% − 15.0%) × 24,990.00 = 3,748.50（假设达人带货量不变；降佣可能导致达人停推，需人工评估）",
+        "risk_level": "high",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A05",
+        "type": "fba_claim",
+        "type_name": "发起 FBA 费用索赔",
+        "sku": "QM-RACK-02",
+        "line": "QM-RACK-02|amazon|US",
+        "title": "QM-RACK-02 提交 FBA 尺寸复测与费用索赔（疑似按 large_bulky 计费）",
+        "params": {
+          "expected_fee": 5.85,
+          "charged_fee": 9.8,
+          "units": 500.0
+        },
+        "basis": [
+          "F05"
+        ],
+        "expected_monthly_delta_usd": 1975.0,
+        "one_time_cost_usd": null,
+        "calc": "可追回 = (实扣 9.80 − 应收 5.85) × 本月 500 件 = 1,975.00；复测通过后后续每月同额不再多扣",
+        "risk_level": "high",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A06",
+        "type": "clearance",
+        "type_name": "清货 / 移除库存",
+        "sku": "QM-TRAY-06",
+        "line": "QM-TRAY-06|amazon|US",
+        "title": "QM-TRAY-06 清货或移除 520 件在库",
+        "params": {
+          "on_hand_units": 520.0,
+          "removal_fee_per_unit": 1.04
+        },
+        "basis": [
+          "F06"
+        ],
+        "expected_monthly_delta_usd": 380.5,
+        "one_time_cost_usd": 540.8,
+        "calc": "每月少付仓储 380.50；一次性移除费 1.04 × 520 件 = 540.80，约 1.4 个月回本",
+        "risk_level": "high",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A07",
+        "type": "backfill_cost",
+        "type_name": "补录成本数据",
+        "sku": "QM-DESK-08",
+        "line": null,
+        "title": "在 ERP 补录 QM-DESK-08 的采购单价、头程、关税率",
+        "params": {
+          "file": "amazon_orders.csv",
+          "row": 31
+        },
+        "basis": [
+          "D01"
+        ],
+        "expected_monthly_delta_usd": null,
+        "one_time_cost_usd": null,
+        "calc": "补录前这部分订单（收入 699.80）利润未知，不按 0 也不按均值估",
+        "risk_level": "medium",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A08",
+        "type": "backfill_cost",
+        "type_name": "补录成本数据",
+        "sku": "QM-FAN-09",
+        "line": null,
+        "title": "在 ERP 补录 QM-FAN-09 的采购单价、头程、关税率",
+        "params": {
+          "file": "tiktok_orders.csv",
+          "row": 17
+        },
+        "basis": [
+          "D02"
+        ],
+        "expected_monthly_delta_usd": null,
+        "one_time_cost_usd": null,
+        "calc": "补录前这部分订单（收入 599.70）利润未知，不按 0 也不按均值估",
+        "risk_level": "medium",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      },
+      {
+        "id": "A09",
+        "type": "confirm_sku_merge",
+        "type_name": "确认 SKU 是否合并",
+        "sku": "QM-CUP-07",
+        "line": null,
+        "title": "确认「qm-cup-07」是否就是「QM-CUP-07」",
+        "params": {
+          "raw_sku": "qm-cup-07",
+          "candidate": "QM-CUP-07",
+          "rows": [
+            "tiktok_orders.csv 行15",
+            "tiktok_orders.csv 行16"
+          ]
+        },
+        "basis": [
+          "D03"
+        ],
+        "expected_monthly_delta_usd": null,
+        "one_time_cost_usd": null,
+        "calc": "确认合并后 60 件、收入 899.40 会并入 QM-CUP-07 重算；未确认前不并入",
+        "risk_level": "medium",
+        "need_human_review": true,
+        "status": "pending_approval",
+        "executed": false
+      }
+    ],
+    "thresholds": {
+      "acos_tolerance": 0.02,
+      "breakeven_acos_floor": 0.05,
+      "target_affiliate_rate": 0.15,
+      "return_rate_max": 0.1,
+      "unsellable_share_max": 0.5,
+      "inventory_age_days_max": 365.0,
+      "storage_to_revenue_max": 0.15,
+      "fba_fee_tolerance": 0.05,
+      "price_target_margin": 0.1,
+      "max_price_change": 0.15,
+      "ad_cut_ratio": 0.5,
+      "removal_fee_per_unit": 1.04,
+      "price_elasticity": 0.0,
+      "high_risk_impact_usd": 1000.0,
+      "min_impact_usd": 50.0
+    },
+    "thresholds_source": "thresholds.csv",
+    "rules": {
+      "ad_over_breakeven": "广告吃利：ACoS 高于保本 ACoS",
+      "affiliate_commission_loss": "达人佣金吃利：计入联盟佣金后单件亏损",
+      "return_drain": "退货吃利：退货率超标且多数不可二次销售",
+      "fba_fee_overcharge": "FBA 费用异常：实扣高于按尺寸重量推算的应收",
+      "aged_inventory": "滞销压仓：库龄长、仓储费占收入高",
+      "price_below_breakeven": "定价低于边际保本价",
+      "looks_profitable_but_loses": "看着赚、其实亏：单平台为正，合并为负"
+    },
+    "action_types": {
+      "reprice": "调价",
+      "reduce_bid": "降低出价 / 暂停广告",
+      "adjust_affiliate": "调整达人佣金率",
+      "fba_claim": "发起 FBA 费用索赔",
+      "clearance": "清货 / 移除库存",
+      "backfill_cost": "补录成本数据",
+      "confirm_sku_merge": "确认 SKU 是否合并",
+      "investigate_returns": "排查退货原因"
+    }
+  },
+  "flags": [
+    {
+      "level": "high",
+      "type": "ad_over_breakeven",
+      "detail": "QM-BOTTLE-04：ACoS 55.0% > 保本 ACoS 16.7% + 容差 2.0%",
+      "action": "见待审批动作 A01"
+    },
+    {
+      "level": "high",
+      "type": "return_drain",
+      "detail": "QM-LAMP-01：退货率 15.0% > 10.0%（135/900 件）",
+      "action": "见待审批动作 A02"
+    },
+    {
+      "level": "high",
+      "type": "price_below_breakeven",
+      "detail": "QM-LAMP-01：均价 29.99 < 边际保本价 36.26",
+      "action": "见待审批动作 A03"
+    },
+    {
+      "level": "high",
+      "type": "affiliate_commission_loss",
+      "detail": "QM-MAT-03：单件净利 -0.35 < 0",
+      "action": "见待审批动作 A04"
+    },
+    {
+      "level": "medium",
+      "type": "fba_fee_overcharge",
+      "detail": "QM-RACK-02：尺寸 14.0×9.0×3.0 in、实重 1.6 lb、体积重 2.72 lb",
+      "action": "见待审批动作 A05"
+    },
+    {
+      "level": "medium",
+      "type": "aged_inventory",
+      "detail": "QM-TRAY-06：库龄 412 天 > 365 天",
+      "action": "见待审批动作 A06"
+    },
+    {
+      "level": "high",
+      "type": "looks_profitable_but_loses",
+      "detail": "QM-LAMP-01：Amazon US 净利 2,740.66",
+      "action": "见待审批动作 A02、A03"
+    },
+    {
+      "level": "high",
+      "type": "approval_required",
+      "detail": "9 个动作待审批，本脚本未执行任何操作",
+      "action": "在审批队列逐个批准 / 驳回"
+    }
+  ],
+  "need_human_review": true,
+  "sources": [
+    {
+      "ref": "amazon_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_fees.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_storage.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "returns.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "erp_cost.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "fx.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "thresholds.csv",
+      "as_of": "2026-11"
+    }
+  ],
+  "assumptions": [
+    "金额统一折算为 USD，汇率取 fx.csv（1 USD = per_usd 本币）",
+    "可二次销售的退货回库，不计采购/头程/关税；不可二次销售的计入成本（报废）",
+    "退货时平台佣金不退回（保守口径，示例假设）",
+    "关税按（采购单价 + 包材）× 关税率计，示例假设，非报关价",
+    "TikTok 渠道无 FBA 仓储费，仓储只计 Amazon",
+    "保本 ACoS = 不含广告与仓储的边际贡献 / 收入；边际保本价同口径",
+    "调价预估的价格弹性取 0（0 = 销量不变），会高估调价收益",
+    "降出价预估假设广告件数与花费同比例变化",
+    "FBA 分段费表为示例假设，非官方当期费率"
+  ],
+  "audit": {
+    "snapshot_at": "2026-11-30T23:59:59+00:00",
+    "formula": "pnl_formula.py"
+  }
+}

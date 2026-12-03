@@ -1,0 +1,2793 @@
+{
+  "task": "sku_pnl",
+  "status": "partial",
+  "confidence": 0.7,
+  "data": {
+    "period": "2026-11",
+    "currency": "USD",
+    "fx": {
+      "USD": 1.0,
+      "GBP": 0.79,
+      "CNY": 7.2
+    },
+    "lines": [
+      {
+        "id": "QM-BOTTLE-04|amazon|US",
+        "sku": "QM-BOTTLE-04",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 600.0,
+          "price": 19.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 4.75,
+          "refund_rate": 0.04,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 1.0,
+          "purchase_unit": 6.555556,
+          "freight_unit": 0.9,
+          "duty_rate": 0.1,
+          "ad_spend": 5500.0,
+          "ad_units": 500.250125,
+          "storage": 22.1
+        },
+        "metrics": {
+          "revenue": 11994.0,
+          "platform_commission": 1799.1,
+          "affiliate_commission": 0.0,
+          "fulfillment": 2850.0,
+          "advertising": 5500.0,
+          "return_loss": 479.76,
+          "storage": 22.1,
+          "purchase": 3933.33,
+          "first_leg": 540.0,
+          "duty": 393.33,
+          "net_profit": -3523.63,
+          "contribution": 1998.47,
+          "units": 600.0,
+          "ad_sales": 10000.0,
+          "net_margin": -0.2938,
+          "unit_net": -5.87,
+          "acos": 0.55,
+          "tacos": 0.4586,
+          "breakeven_acos": 0.1666,
+          "breakeven_price": 15.88
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 11994.0,
+            "formula": "Σ 单价 × 件数 = 600 件 × 均价 19.99 = 11,994.00",
+            "sources": [
+              "amazon_orders.csv 行11-14"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1799.1,
+            "formula": "收入 × 佣金率 15.00% = 1,799.10",
+            "sources": [
+              "amazon_fees.csv 行5"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -2850.0,
+            "formula": "FBA 实扣 4.75/件 × 600 件 = 2,850.00",
+            "sources": [
+              "amazon_fees.csv 行5"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -5500.0,
+            "formula": "广告花费 = 5,500.00（广告销售额 10,000.00）",
+            "sources": [
+              "amazon_ads.csv 行5"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -479.76,
+            "formula": "退款 479.76 + 退货运费 0.00 = 479.76（退货 24 件，可二次销售 0 件回库）",
+            "sources": [
+              "returns.csv 行10"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -22.1,
+            "formula": "月度 22.10 + 长期 0.00 = 22.10",
+            "sources": [
+              "amazon_storage.csv 行5"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -3933.33,
+            "formula": "(采购 45.00 + 包材 2.20) CNY ÷ 7.2 = 6.5556/件 × 计成本件数 600 = 3,933.33",
+            "sources": [
+              "erp_cost.csv 行6",
+              "returns.csv 行10"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -540.0,
+            "formula": "头程 0.90/件 × 600 件 = 540.00",
+            "sources": [
+              "erp_cost.csv 行6",
+              "returns.csv 行10"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -393.33,
+            "formula": "采购成本 3,933.33 × 关税率 10% = 393.33",
+            "sources": [
+              "erp_cost.csv 行6",
+              "returns.csv 行10"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -3523.63,
+            "formula": "收入 − 以上各项 = -3,523.63",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 24.0,
+          "resellable_qty": 0.0,
+          "return_rate": 0.04,
+          "unsellable_share": 1.0,
+          "reasons": [
+            "漏水"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 22.1,
+          "long_term": 0.0,
+          "on_hand": 260.0,
+          "age_days": 35.0
+        },
+        "fee_detail": {
+          "length_in": 10.0,
+          "width_in": 3.5,
+          "height_in": 3.5,
+          "weight_lb": 0.9,
+          "fba_fee_charged": 4.75,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行5"
+        }
+      },
+      {
+        "id": "QM-CUP-07|amazon|US",
+        "sku": "QM-CUP-07",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 350.0,
+          "price": 16.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 4.75,
+          "refund_rate": 0.022857,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 0.977143,
+          "purchase_unit": 2.986111,
+          "freight_unit": 0.6,
+          "duty_rate": 0.1,
+          "ad_spend": 700.0,
+          "ad_units": 235.432607,
+          "storage": 12.3
+        },
+        "metrics": {
+          "revenue": 5946.5,
+          "platform_commission": 891.98,
+          "affiliate_commission": 0.0,
+          "fulfillment": 1662.5,
+          "advertising": 700.0,
+          "return_loss": 135.92,
+          "storage": 12.3,
+          "purchase": 1021.25,
+          "first_leg": 205.2,
+          "duty": 102.13,
+          "net_profit": 1215.23,
+          "contribution": 1927.53,
+          "units": 350.0,
+          "ad_sales": 4000.0,
+          "net_margin": 0.2044,
+          "unit_net": 3.47,
+          "acos": 0.175,
+          "tacos": 0.1177,
+          "breakeven_acos": 0.3241,
+          "breakeven_price": 10.33
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 5946.5,
+            "formula": "Σ 单价 × 件数 = 350 件 × 均价 16.99 = 5,946.50",
+            "sources": [
+              "amazon_orders.csv 行27-30"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -891.98,
+            "formula": "收入 × 佣金率 15.00% = 891.98",
+            "sources": [
+              "amazon_fees.csv 行9"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -1662.5,
+            "formula": "FBA 实扣 4.75/件 × 350 件 = 1,662.50",
+            "sources": [
+              "amazon_fees.csv 行9"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -700.0,
+            "formula": "广告花费 = 700.00（广告销售额 4,000.00）",
+            "sources": [
+              "amazon_ads.csv 行8"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -135.92,
+            "formula": "退款 135.92 + 退货运费 0.00 = 135.92（退货 8 件，可二次销售 8 件回库）",
+            "sources": [
+              "returns.csv 行13"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -12.3,
+            "formula": "月度 12.30 + 长期 0.00 = 12.30",
+            "sources": [
+              "amazon_storage.csv 行9"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -1021.25,
+            "formula": "(采购 20.00 + 包材 1.50) CNY ÷ 7.2 = 2.9861/件 × 计成本件数 342 = 1,021.25",
+            "sources": [
+              "erp_cost.csv 行9",
+              "returns.csv 行13"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -205.2,
+            "formula": "头程 0.60/件 × 342 件 = 205.20",
+            "sources": [
+              "erp_cost.csv 行9",
+              "returns.csv 行13"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -102.13,
+            "formula": "采购成本 1,021.25 × 关税率 10% = 102.12",
+            "sources": [
+              "erp_cost.csv 行9",
+              "returns.csv 行13"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 1215.23,
+            "formula": "收入 − 以上各项 = 1,215.23",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 8.0,
+          "resellable_qty": 8.0,
+          "return_rate": 0.0229,
+          "unsellable_share": 0.0,
+          "reasons": [
+            "不想要了"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 12.3,
+          "long_term": 0.0,
+          "on_hand": 160.0,
+          "age_days": 55.0
+        },
+        "fee_detail": {
+          "length_in": 5.0,
+          "width_in": 5.0,
+          "height_in": 4.0,
+          "weight_lb": 0.7,
+          "fba_fee_charged": 4.75,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行9"
+        }
+      },
+      {
+        "id": "QM-HOOK-05|amazon|UK",
+        "sku": "QM-HOOK-05",
+        "platform": "amazon",
+        "site": "UK",
+        "params": {
+          "units": 300.0,
+          "price": 13.911392,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 3.417722,
+          "refund_rate": 0.0,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 1.0,
+          "purchase_unit": 1.222222,
+          "freight_unit": 0.3,
+          "duty_rate": 0.04,
+          "ad_spend": 379.746835,
+          "ad_units": 181.983621,
+          "storage": 3.924051
+        },
+        "metrics": {
+          "revenue": 4173.42,
+          "platform_commission": 626.01,
+          "affiliate_commission": 0.0,
+          "fulfillment": 1025.32,
+          "advertising": 379.75,
+          "return_loss": 0.0,
+          "storage": 3.92,
+          "purchase": 366.67,
+          "first_leg": 90.0,
+          "duty": 14.67,
+          "net_profit": 1667.08,
+          "contribution": 2050.76,
+          "units": 300.0,
+          "ad_sales": 2531.65,
+          "net_margin": 0.3995,
+          "unit_net": 5.56,
+          "acos": 0.15,
+          "tacos": 0.091,
+          "breakeven_acos": 0.4914,
+          "breakeven_price": 5.87
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 4173.42,
+            "formula": "Σ 单价 × 件数 = 300 件 × 均价 13.91 = 4,173.42",
+            "sources": [
+              "amazon_orders.csv 行19-22"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -626.01,
+            "formula": "收入 × 佣金率 15.00% = 626.01",
+            "sources": [
+              "amazon_fees.csv 行7"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -1025.32,
+            "formula": "FBA 实扣 3.42/件 × 300 件 = 1,025.32",
+            "sources": [
+              "amazon_fees.csv 行7"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -379.75,
+            "formula": "广告花费 = 379.75（广告销售额 2,531.65）",
+            "sources": [
+              "amazon_ads.csv 行7"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": 0.0,
+            "formula": "退款 0.00 + 退货运费 0.00 = 0.00（退货 0 件，可二次销售 0 件回库）",
+            "sources": []
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -3.92,
+            "formula": "月度 3.92 + 长期 0.00 = 3.92",
+            "sources": [
+              "amazon_storage.csv 行7"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -366.67,
+            "formula": "(采购 8.00 + 包材 0.80) CNY ÷ 7.2 = 1.2222/件 × 计成本件数 300 = 366.67",
+            "sources": [
+              "erp_cost.csv 行7"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -90.0,
+            "formula": "头程 0.30/件 × 300 件 = 90.00",
+            "sources": [
+              "erp_cost.csv 行7"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -14.67,
+            "formula": "采购成本 366.67 × 关税率 4% = 14.67",
+            "sources": [
+              "erp_cost.csv 行7"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 1667.08,
+            "formula": "收入 − 以上各项 = 1,667.08",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 0.0,
+          "resellable_qty": 0.0,
+          "return_rate": 0.0,
+          "unsellable_share": 0.0,
+          "reasons": []
+        },
+        "storage_detail": {
+          "monthly": 3.92,
+          "long_term": 0.0,
+          "on_hand": 120.0,
+          "age_days": 38.0
+        },
+        "fee_detail": {
+          "length_in": 6.0,
+          "width_in": 4.0,
+          "height_in": 0.7,
+          "weight_lb": 0.3,
+          "fba_fee_charged": 2.7,
+          "currency": "GBP",
+          "source": "amazon_fees.csv 行7"
+        }
+      },
+      {
+        "id": "QM-HOOK-05|amazon|US",
+        "sku": "QM-HOOK-05",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 800.0,
+          "price": 12.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 3.2,
+          "refund_rate": 0.03,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 1.0,
+          "purchase_unit": 1.222222,
+          "freight_unit": 0.3,
+          "duty_rate": 0.04,
+          "ad_spend": 1000.0,
+          "ad_units": 500.384911,
+          "storage": 6.4
+        },
+        "metrics": {
+          "revenue": 10392.0,
+          "platform_commission": 1558.8,
+          "affiliate_commission": 0.0,
+          "fulfillment": 2560.0,
+          "advertising": 1000.0,
+          "return_loss": 311.76,
+          "storage": 6.4,
+          "purchase": 977.78,
+          "first_leg": 240.0,
+          "duty": 39.11,
+          "net_profit": 3698.15,
+          "contribution": 4704.55,
+          "units": 800.0,
+          "ad_sales": 6500.0,
+          "net_margin": 0.3559,
+          "unit_net": 4.62,
+          "acos": 0.1538,
+          "tacos": 0.0962,
+          "breakeven_acos": 0.4527,
+          "breakeven_price": 5.82
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 10392.0,
+            "formula": "Σ 单价 × 件数 = 800 件 × 均价 12.99 = 10,392.00",
+            "sources": [
+              "amazon_orders.csv 行15-18"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1558.8,
+            "formula": "收入 × 佣金率 15.00% = 1,558.80",
+            "sources": [
+              "amazon_fees.csv 行6"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -2560.0,
+            "formula": "FBA 实扣 3.20/件 × 800 件 = 2,560.00",
+            "sources": [
+              "amazon_fees.csv 行6"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -1000.0,
+            "formula": "广告花费 = 1,000.00（广告销售额 6,500.00）",
+            "sources": [
+              "amazon_ads.csv 行6"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -311.76,
+            "formula": "退款 311.76 + 退货运费 0.00 = 311.76（退货 24 件，可二次销售 0 件回库）",
+            "sources": [
+              "returns.csv 行11"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -6.4,
+            "formula": "月度 6.40 + 长期 0.00 = 6.40",
+            "sources": [
+              "amazon_storage.csv 行6"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -977.78,
+            "formula": "(采购 8.00 + 包材 0.80) CNY ÷ 7.2 = 1.2222/件 × 计成本件数 800 = 977.78",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行11"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -240.0,
+            "formula": "头程 0.30/件 × 800 件 = 240.00",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行11"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -39.11,
+            "formula": "采购成本 977.78 × 关税率 4% = 39.11",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行11"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 3698.15,
+            "formula": "收入 − 以上各项 = 3,698.15",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 24.0,
+          "resellable_qty": 0.0,
+          "return_rate": 0.03,
+          "unsellable_share": 1.0,
+          "reasons": [
+            "粘不牢"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 6.4,
+          "long_term": 0.0,
+          "on_hand": 300.0,
+          "age_days": 40.0
+        },
+        "fee_detail": {
+          "length_in": 6.0,
+          "width_in": 4.0,
+          "height_in": 0.7,
+          "weight_lb": 0.3,
+          "fba_fee_charged": 3.2,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行6"
+        }
+      },
+      {
+        "id": "QM-HOOK-05|tiktok|US",
+        "sku": "QM-HOOK-05",
+        "platform": "tiktok",
+        "site": "US",
+        "params": {
+          "units": 500.0,
+          "price": 11.99,
+          "commission_rate": 0.059997,
+          "affiliate_rate": 0.100003,
+          "fulfillment_per_unit": 3.6,
+          "refund_rate": 0.03,
+          "return_ship_per_unit": 0.075,
+          "cogs_unit_ratio": 1.0,
+          "purchase_unit": 1.222222,
+          "freight_unit": 0.3,
+          "duty_rate": 0.04,
+          "ad_spend": 600.0,
+          "ad_units": 250.208507,
+          "storage": 0.0
+        },
+        "metrics": {
+          "revenue": 5995.0,
+          "platform_commission": 359.68,
+          "affiliate_commission": 599.52,
+          "fulfillment": 1800.0,
+          "advertising": 600.0,
+          "return_loss": 217.35,
+          "storage": 0.0,
+          "purchase": 611.11,
+          "first_leg": 150.0,
+          "duty": 24.44,
+          "net_profit": 1632.89,
+          "contribution": 2232.89,
+          "units": 500.0,
+          "ad_sales": 3000.0,
+          "net_margin": 0.2724,
+          "unit_net": 3.27,
+          "acos": 0.2,
+          "tacos": 0.1001,
+          "breakeven_acos": 0.3725,
+          "breakeven_price": 6.48
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 5995.0,
+            "formula": "Σ 单价 × 件数 = 500 件 × 均价 11.99 = 5,995.00",
+            "sources": [
+              "tiktok_orders.csv 行11-14"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -359.68,
+            "formula": "Σ 订单平台佣金 = 359.68（占收入 6.00%）",
+            "sources": [
+              "tiktok_orders.csv 行11-14"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -599.52,
+            "formula": "Σ 订单达人联盟佣金 = 599.52（占收入 10.00%）",
+            "sources": [
+              "tiktok_orders.csv 行11-14"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -1800.0,
+            "formula": "Σ 订单运费 = 1,800.00（3.60/件）",
+            "sources": [
+              "tiktok_orders.csv 行11-14"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -600.0,
+            "formula": "广告花费 = 600.00（广告销售额 3,000.00）",
+            "sources": [
+              "tiktok_ads.csv 行5"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -217.35,
+            "formula": "退款 179.85 + 退货运费 37.50 = 217.35（退货 15 件，可二次销售 0 件回库）",
+            "sources": [
+              "returns.csv 行12"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": 0.0,
+            "formula": "月度 0.00 + 长期 0.00 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -611.11,
+            "formula": "(采购 8.00 + 包材 0.80) CNY ÷ 7.2 = 1.2222/件 × 计成本件数 500 = 611.11",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行12"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -150.0,
+            "formula": "头程 0.30/件 × 500 件 = 150.00",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行12"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -24.44,
+            "formula": "采购成本 611.11 × 关税率 4% = 24.44",
+            "sources": [
+              "erp_cost.csv 行7",
+              "returns.csv 行12"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 1632.89,
+            "formula": "收入 − 以上各项 = 1,632.89",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 15.0,
+          "resellable_qty": 0.0,
+          "return_rate": 0.03,
+          "unsellable_share": 1.0,
+          "reasons": [
+            "粘不牢"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 0.0,
+          "long_term": 0.0,
+          "on_hand": null,
+          "age_days": null
+        },
+        "fee_detail": null
+      },
+      {
+        "id": "QM-LAMP-01|amazon|US",
+        "sku": "QM-LAMP-01",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 400.0,
+          "price": 39.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 6.95,
+          "refund_rate": 0.04,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 0.97,
+          "purchase_unit": 10.5,
+          "freight_unit": 1.8,
+          "duty_rate": 0.25,
+          "ad_spend": 1600.0,
+          "ad_units": 220.055014,
+          "storage": 45.2
+        },
+        "metrics": {
+          "revenue": 15996.0,
+          "platform_commission": 2399.4,
+          "affiliate_commission": 0.0,
+          "fulfillment": 2780.0,
+          "advertising": 1600.0,
+          "return_loss": 639.84,
+          "storage": 45.2,
+          "purchase": 4074.0,
+          "first_leg": 698.4,
+          "duty": 1018.5,
+          "net_profit": 2740.66,
+          "contribution": 4385.86,
+          "units": 400.0,
+          "ad_sales": 8800.0,
+          "net_margin": 0.1713,
+          "unit_net": 6.85,
+          "acos": 0.1818,
+          "tacos": 0.1,
+          "breakeven_acos": 0.2742,
+          "breakeven_price": 26.45
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 15996.0,
+            "formula": "Σ 单价 × 件数 = 400 件 × 均价 39.99 = 15,996.00",
+            "sources": [
+              "amazon_orders.csv 行3-6"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -2399.4,
+            "formula": "收入 × 佣金率 15.00% = 2,399.40",
+            "sources": [
+              "amazon_fees.csv 行3"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -2780.0,
+            "formula": "FBA 实扣 6.95/件 × 400 件 = 2,780.00",
+            "sources": [
+              "amazon_fees.csv 行3"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -1600.0,
+            "formula": "广告花费 = 1,600.00（广告销售额 8,800.00）",
+            "sources": [
+              "amazon_ads.csv 行3"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -639.84,
+            "formula": "退款 639.84 + 退货运费 0.00 = 639.84（退货 16 件，可二次销售 12 件回库）",
+            "sources": [
+              "returns.csv 行3-4"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -45.2,
+            "formula": "月度 45.20 + 长期 0.00 = 45.20",
+            "sources": [
+              "amazon_storage.csv 行3"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -4074.0,
+            "formula": "(采购 72.00 + 包材 3.60) CNY ÷ 7.2 = 10.5000/件 × 计成本件数 388 = 4,074.00",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行3-4"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -698.4,
+            "formula": "头程 1.80/件 × 388 件 = 698.40",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行3-4"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -1018.5,
+            "formula": "采购成本 4,074.00 × 关税率 25% = 1,018.50",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行3-4"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 2740.66,
+            "formula": "收入 − 以上各项 = 2,740.66",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 16.0,
+          "resellable_qty": 12.0,
+          "return_rate": 0.04,
+          "unsellable_share": 0.25,
+          "reasons": [
+            "不想要了",
+            "灯罩破损"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 45.2,
+          "long_term": 0.0,
+          "on_hand": 180.0,
+          "age_days": 62.0
+        },
+        "fee_detail": {
+          "length_in": 16.0,
+          "width_in": 6.0,
+          "height_in": 6.0,
+          "weight_lb": 2.2,
+          "fba_fee_charged": 6.95,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行3"
+        }
+      },
+      {
+        "id": "QM-LAMP-01|tiktok|US",
+        "sku": "QM-LAMP-01",
+        "platform": "tiktok",
+        "site": "US",
+        "params": {
+          "units": 900.0,
+          "price": 29.99,
+          "commission_rate": 0.060001,
+          "affiliate_rate": 0.2,
+          "fulfillment_per_unit": 6.5,
+          "refund_rate": 0.15,
+          "return_ship_per_unit": 0.63,
+          "cogs_unit_ratio": 0.955556,
+          "purchase_unit": 10.5,
+          "freight_unit": 1.8,
+          "duty_rate": 0.25,
+          "ad_spend": 3000.0,
+          "ad_units": 466.822274,
+          "storage": 0.0
+        },
+        "metrics": {
+          "revenue": 26991.0,
+          "platform_commission": 1619.48,
+          "affiliate_commission": 5398.2,
+          "fulfillment": 5850.0,
+          "advertising": 3000.0,
+          "return_loss": 4615.65,
+          "storage": 0.0,
+          "purchase": 9030.0,
+          "first_leg": 1548.0,
+          "duty": 2257.5,
+          "net_profit": -6327.83,
+          "contribution": -3327.83,
+          "units": 900.0,
+          "ad_sales": 14000.0,
+          "net_margin": -0.2344,
+          "unit_net": -7.03,
+          "acos": 0.2143,
+          "tacos": 0.1111,
+          "breakeven_acos": -0.1233,
+          "breakeven_price": 36.26
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 26991.0,
+            "formula": "Σ 单价 × 件数 = 900 件 × 均价 29.99 = 26,991.00",
+            "sources": [
+              "tiktok_orders.csv 行3-6"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1619.48,
+            "formula": "Σ 订单平台佣金 = 1,619.48（占收入 6.00%）",
+            "sources": [
+              "tiktok_orders.csv 行3-6"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -5398.2,
+            "formula": "Σ 订单达人联盟佣金 = 5,398.20（占收入 20.00%）",
+            "sources": [
+              "tiktok_orders.csv 行3-6"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -5850.0,
+            "formula": "Σ 订单运费 = 5,850.00（6.50/件）",
+            "sources": [
+              "tiktok_orders.csv 行3-6"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -3000.0,
+            "formula": "广告花费 = 3,000.00（广告销售额 14,000.00）",
+            "sources": [
+              "tiktok_ads.csv 行3"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -4615.65,
+            "formula": "退款 4,048.65 + 退货运费 567.00 = 4,615.65（退货 135 件，可二次销售 40 件回库）",
+            "sources": [
+              "returns.csv 行5-6"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": 0.0,
+            "formula": "月度 0.00 + 长期 0.00 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -9030.0,
+            "formula": "(采购 72.00 + 包材 3.60) CNY ÷ 7.2 = 10.5000/件 × 计成本件数 860 = 9,030.00",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行5-6"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -1548.0,
+            "formula": "头程 1.80/件 × 860 件 = 1,548.00",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行5-6"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -2257.5,
+            "formula": "采购成本 9,030.00 × 关税率 25% = 2,257.50",
+            "sources": [
+              "erp_cost.csv 行3",
+              "returns.csv 行5-6"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -6327.83,
+            "formula": "收入 − 以上各项 = -6,327.83",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 135.0,
+          "resellable_qty": 40.0,
+          "return_rate": 0.15,
+          "unsellable_share": 0.7037,
+          "reasons": [
+            "与达人视频不符",
+            "到货破损/灯罩碎裂"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 0.0,
+          "long_term": 0.0,
+          "on_hand": null,
+          "age_days": null
+        },
+        "fee_detail": null
+      },
+      {
+        "id": "QM-MAT-03|tiktok|US",
+        "sku": "QM-MAT-03",
+        "platform": "tiktok",
+        "site": "US",
+        "params": {
+          "units": 1000.0,
+          "price": 24.99,
+          "commission_rate": 0.06,
+          "affiliate_rate": 0.3,
+          "fulfillment_per_unit": 5.0,
+          "refund_rate": 0.05,
+          "return_ship_per_unit": 0.19,
+          "cogs_unit_ratio": 0.98,
+          "purchase_unit": 7.347222,
+          "freight_unit": 1.5,
+          "duty_rate": 0.06,
+          "ad_spend": 800.0,
+          "ad_units": 240.096038,
+          "storage": 0.0
+        },
+        "metrics": {
+          "revenue": 24990.0,
+          "platform_commission": 1499.4,
+          "affiliate_commission": 7497.0,
+          "fulfillment": 5000.0,
+          "advertising": 800.0,
+          "return_loss": 1439.5,
+          "storage": 0.0,
+          "purchase": 7200.28,
+          "first_leg": 1470.0,
+          "duty": 432.02,
+          "net_profit": -348.19,
+          "contribution": 451.81,
+          "units": 1000.0,
+          "ad_sales": 6000.0,
+          "net_margin": -0.0139,
+          "unit_net": -0.35,
+          "acos": 0.1333,
+          "tacos": 0.032,
+          "breakeven_acos": 0.0181,
+          "breakeven_price": 24.22
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 24990.0,
+            "formula": "Σ 单价 × 件数 = 1,000 件 × 均价 24.99 = 24,990.00",
+            "sources": [
+              "tiktok_orders.csv 行7-10"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1499.4,
+            "formula": "Σ 订单平台佣金 = 1,499.40（占收入 6.00%）",
+            "sources": [
+              "tiktok_orders.csv 行7-10"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -7497.0,
+            "formula": "Σ 订单达人联盟佣金 = 7,497.00（占收入 30.00%）",
+            "sources": [
+              "tiktok_orders.csv 行7-10"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -5000.0,
+            "formula": "Σ 订单运费 = 5,000.00（5.00/件）",
+            "sources": [
+              "tiktok_orders.csv 行7-10"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -800.0,
+            "formula": "广告花费 = 800.00（广告销售额 6,000.00）",
+            "sources": [
+              "tiktok_ads.csv 行4"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -1439.5,
+            "formula": "退款 1,249.50 + 退货运费 190.00 = 1,439.50（退货 50 件，可二次销售 20 件回库）",
+            "sources": [
+              "returns.csv 行8-9"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": 0.0,
+            "formula": "月度 0.00 + 长期 0.00 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -7200.28,
+            "formula": "(采购 50.00 + 包材 2.90) CNY ÷ 7.2 = 7.3472/件 × 计成本件数 980 = 7,200.28",
+            "sources": [
+              "erp_cost.csv 行5",
+              "returns.csv 行8-9"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -1470.0,
+            "formula": "头程 1.50/件 × 980 件 = 1,470.00",
+            "sources": [
+              "erp_cost.csv 行5",
+              "returns.csv 行8-9"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -432.02,
+            "formula": "采购成本 7,200.28 × 关税率 6% = 432.02",
+            "sources": [
+              "erp_cost.csv 行5",
+              "returns.csv 行8-9"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -348.19,
+            "formula": "收入 − 以上各项 = -348.19",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 50.0,
+          "resellable_qty": 20.0,
+          "return_rate": 0.05,
+          "unsellable_share": 0.6,
+          "reasons": [
+            "气味大",
+            "颜色不符"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 0.0,
+          "long_term": 0.0,
+          "on_hand": null,
+          "age_days": null
+        },
+        "fee_detail": null
+      },
+      {
+        "id": "QM-RACK-02|amazon|US",
+        "sku": "QM-RACK-02",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 500.0,
+          "price": 34.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 9.8,
+          "refund_rate": 0.03,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 0.97,
+          "purchase_unit": 8.458333,
+          "freight_unit": 1.6,
+          "duty_rate": 0.04,
+          "ad_spend": 1500.0,
+          "ad_units": 214.346956,
+          "storage": 38.6
+        },
+        "metrics": {
+          "revenue": 17495.0,
+          "platform_commission": 2624.25,
+          "affiliate_commission": 0.0,
+          "fulfillment": 4900.0,
+          "advertising": 1500.0,
+          "return_loss": 524.85,
+          "storage": 38.6,
+          "purchase": 4102.29,
+          "first_leg": 776.0,
+          "duty": 164.09,
+          "net_profit": 2864.92,
+          "contribution": 4403.52,
+          "units": 500.0,
+          "ad_sales": 7500.0,
+          "net_margin": 0.1638,
+          "unit_net": 5.73,
+          "acos": 0.2,
+          "tacos": 0.0857,
+          "breakeven_acos": 0.2517,
+          "breakeven_price": 24.25
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 17495.0,
+            "formula": "Σ 单价 × 件数 = 500 件 × 均价 34.99 = 17,495.00",
+            "sources": [
+              "amazon_orders.csv 行7-10"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -2624.25,
+            "formula": "收入 × 佣金率 15.00% = 2,624.25",
+            "sources": [
+              "amazon_fees.csv 行4"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -4900.0,
+            "formula": "FBA 实扣 9.80/件 × 500 件 = 4,900.00",
+            "sources": [
+              "amazon_fees.csv 行4"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -1500.0,
+            "formula": "广告花费 = 1,500.00（广告销售额 7,500.00）",
+            "sources": [
+              "amazon_ads.csv 行4"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -524.85,
+            "formula": "退款 524.85 + 退货运费 0.00 = 524.85（退货 15 件，可二次销售 15 件回库）",
+            "sources": [
+              "returns.csv 行7"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -38.6,
+            "formula": "月度 38.60 + 长期 0.00 = 38.60",
+            "sources": [
+              "amazon_storage.csv 行4"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -4102.29,
+            "formula": "(采购 58.00 + 包材 2.90) CNY ÷ 7.2 = 8.4583/件 × 计成本件数 485 = 4,102.29",
+            "sources": [
+              "erp_cost.csv 行4",
+              "returns.csv 行7"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -776.0,
+            "formula": "头程 1.60/件 × 485 件 = 776.00",
+            "sources": [
+              "erp_cost.csv 行4",
+              "returns.csv 行7"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -164.09,
+            "formula": "采购成本 4,102.29 × 关税率 4% = 164.09",
+            "sources": [
+              "erp_cost.csv 行4",
+              "returns.csv 行7"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 2864.92,
+            "formula": "收入 − 以上各项 = 2,864.92",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 15.0,
+          "resellable_qty": 15.0,
+          "return_rate": 0.03,
+          "unsellable_share": 0.0,
+          "reasons": [
+            "尺寸不合适"
+          ]
+        },
+        "storage_detail": {
+          "monthly": 38.6,
+          "long_term": 0.0,
+          "on_hand": 210.0,
+          "age_days": 48.0
+        },
+        "fee_detail": {
+          "length_in": 14.0,
+          "width_in": 9.0,
+          "height_in": 3.0,
+          "weight_lb": 1.6,
+          "fba_fee_charged": 9.8,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行4"
+        }
+      },
+      {
+        "id": "QM-TRAY-06|amazon|US",
+        "sku": "QM-TRAY-06",
+        "platform": "amazon",
+        "site": "US",
+        "params": {
+          "units": 40.0,
+          "price": 22.99,
+          "commission_rate": 0.15,
+          "affiliate_rate": 0.0,
+          "fulfillment_per_unit": 5.85,
+          "refund_rate": 0.0,
+          "return_ship_per_unit": 0.0,
+          "cogs_unit_ratio": 1.0,
+          "purchase_unit": 5.833333,
+          "freight_unit": 1.4,
+          "duty_rate": 0.04,
+          "ad_spend": 0.0,
+          "ad_units": 0.0,
+          "storage": 380.5
+        },
+        "metrics": {
+          "revenue": 919.6,
+          "platform_commission": 137.94,
+          "affiliate_commission": 0.0,
+          "fulfillment": 234.0,
+          "advertising": 0.0,
+          "return_loss": 0.0,
+          "storage": 380.5,
+          "purchase": 233.33,
+          "first_leg": 56.0,
+          "duty": 9.33,
+          "net_profit": -131.51,
+          "contribution": 248.99,
+          "units": 40.0,
+          "ad_sales": 0.0,
+          "net_margin": -0.143,
+          "unit_net": -3.29,
+          "acos": null,
+          "tacos": 0.0,
+          "breakeven_acos": 0.2708,
+          "breakeven_price": 15.67
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 919.6,
+            "formula": "Σ 单价 × 件数 = 40 件 × 均价 22.99 = 919.60",
+            "sources": [
+              "amazon_orders.csv 行23-26"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -137.94,
+            "formula": "收入 × 佣金率 15.00% = 137.94",
+            "sources": [
+              "amazon_fees.csv 行8"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon 无达人佣金 = 0.00",
+            "sources": []
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -234.0,
+            "formula": "FBA 实扣 5.85/件 × 40 件 = 234.00",
+            "sources": [
+              "amazon_fees.csv 行8"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": 0.0,
+            "formula": "广告花费 = 0.00（广告销售额 0.00）",
+            "sources": []
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": 0.0,
+            "formula": "退款 0.00 + 退货运费 0.00 = 0.00（退货 0 件，可二次销售 0 件回库）",
+            "sources": []
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -380.5,
+            "formula": "月度 118.50 + 长期 262.00 = 380.50",
+            "sources": [
+              "amazon_storage.csv 行8"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -233.33,
+            "formula": "(采购 40.00 + 包材 2.00) CNY ÷ 7.2 = 5.8333/件 × 计成本件数 40 = 233.33",
+            "sources": [
+              "erp_cost.csv 行8"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -56.0,
+            "formula": "头程 1.40/件 × 40 件 = 56.00",
+            "sources": [
+              "erp_cost.csv 行8"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -9.33,
+            "formula": "采购成本 233.33 × 关税率 4% = 9.33",
+            "sources": [
+              "erp_cost.csv 行8"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -131.51,
+            "formula": "收入 − 以上各项 = -131.51",
+            "sources": []
+          }
+        ],
+        "returns": {
+          "return_qty": 0.0,
+          "resellable_qty": 0.0,
+          "return_rate": 0.0,
+          "unsellable_share": 0.0,
+          "reasons": []
+        },
+        "storage_detail": {
+          "monthly": 118.5,
+          "long_term": 262.0,
+          "on_hand": 520.0,
+          "age_days": 412.0
+        },
+        "fee_detail": {
+          "length_in": 17.0,
+          "width_in": 11.0,
+          "height_in": 2.0,
+          "weight_lb": 1.9,
+          "fba_fee_charged": 5.85,
+          "currency": "USD",
+          "source": "amazon_fees.csv 行8"
+        }
+      }
+    ],
+    "skus": [
+      {
+        "sku": "QM-BOTTLE-04",
+        "lines": [
+          "QM-BOTTLE-04|amazon|US"
+        ],
+        "metrics": {
+          "revenue": 11994.0,
+          "platform_commission": 1799.1,
+          "affiliate_commission": 0.0,
+          "fulfillment": 2850.0,
+          "advertising": 5500.0,
+          "return_loss": 479.76,
+          "storage": 22.1,
+          "purchase": 3933.33,
+          "first_leg": 540.0,
+          "duty": 393.33,
+          "net_profit": -3523.63,
+          "units": 600.0,
+          "ad_sales": 10000.0,
+          "net_margin": -0.2938,
+          "unit_net": -5.87,
+          "acos": 0.55,
+          "tacos": 0.4586,
+          "breakeven_acos": 0.1666
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 11994.0,
+            "formula": "Amazon US 11,994.00",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1799.1,
+            "formula": "Amazon US -1,799.10",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -2850.0,
+            "formula": "Amazon US -2,850.00",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -5500.0,
+            "formula": "Amazon US -5,500.00",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -479.76,
+            "formula": "Amazon US -479.76",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -22.1,
+            "formula": "Amazon US -22.10",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -3933.33,
+            "formula": "Amazon US -3,933.33",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -540.0,
+            "formula": "Amazon US -540.00",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -393.33,
+            "formula": "Amazon US -393.33",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -3523.63,
+            "formula": "Amazon US -3,523.63",
+            "sources": [
+              "平台线 QM-BOTTLE-04|amazon|US"
+            ]
+          }
+        ],
+        "profitable_lines": [],
+        "looks_profitable_but_loses": false
+      },
+      {
+        "sku": "QM-CUP-07",
+        "lines": [
+          "QM-CUP-07|amazon|US"
+        ],
+        "metrics": {
+          "revenue": 5946.5,
+          "platform_commission": 891.98,
+          "affiliate_commission": 0.0,
+          "fulfillment": 1662.5,
+          "advertising": 700.0,
+          "return_loss": 135.92,
+          "storage": 12.3,
+          "purchase": 1021.25,
+          "first_leg": 205.2,
+          "duty": 102.13,
+          "net_profit": 1215.23,
+          "units": 350.0,
+          "ad_sales": 4000.0,
+          "net_margin": 0.2044,
+          "unit_net": 3.47,
+          "acos": 0.175,
+          "tacos": 0.1177,
+          "breakeven_acos": 0.3241
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 5946.5,
+            "formula": "Amazon US 5,946.50",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -891.98,
+            "formula": "Amazon US -891.98",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -1662.5,
+            "formula": "Amazon US -1,662.50",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -700.0,
+            "formula": "Amazon US -700.00",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -135.92,
+            "formula": "Amazon US -135.92",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -12.3,
+            "formula": "Amazon US -12.30",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -1021.25,
+            "formula": "Amazon US -1,021.25",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -205.2,
+            "formula": "Amazon US -205.20",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -102.13,
+            "formula": "Amazon US -102.13",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 1215.23,
+            "formula": "Amazon US 1,215.23",
+            "sources": [
+              "平台线 QM-CUP-07|amazon|US"
+            ]
+          }
+        ],
+        "profitable_lines": [
+          "amazon|US"
+        ],
+        "looks_profitable_but_loses": false
+      },
+      {
+        "sku": "QM-HOOK-05",
+        "lines": [
+          "QM-HOOK-05|amazon|UK",
+          "QM-HOOK-05|amazon|US",
+          "QM-HOOK-05|tiktok|US"
+        ],
+        "metrics": {
+          "revenue": 20560.42,
+          "platform_commission": 2544.49,
+          "affiliate_commission": 599.52,
+          "fulfillment": 5385.32,
+          "advertising": 1979.75,
+          "return_loss": 529.11,
+          "storage": 10.32,
+          "purchase": 1955.56,
+          "first_leg": 480.0,
+          "duty": 78.22,
+          "net_profit": 6998.13,
+          "units": 1600.0,
+          "ad_sales": 12031.65,
+          "net_margin": 0.3404,
+          "unit_net": 4.37,
+          "acos": 0.1645,
+          "tacos": 0.0963,
+          "breakeven_acos": 0.4372
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 20560.42,
+            "formula": "Amazon UK 4,173.42 + Amazon US 10,392.00 + TikTok US 5,995.00 = 20,560.42",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -2544.49,
+            "formula": "Amazon UK -626.01 + Amazon US -1,558.80 + TikTok US -359.68 = -2,544.49",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -599.52,
+            "formula": "Amazon UK 0.00 + Amazon US 0.00 + TikTok US -599.52 = -599.52",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -5385.32,
+            "formula": "Amazon UK -1,025.32 + Amazon US -2,560.00 + TikTok US -1,800.00 = -5,385.32",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -1979.75,
+            "formula": "Amazon UK -379.75 + Amazon US -1,000.00 + TikTok US -600.00 = -1,979.75",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -529.11,
+            "formula": "Amazon UK 0.00 + Amazon US -311.76 + TikTok US -217.35 = -529.11",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -10.32,
+            "formula": "Amazon UK -3.92 + Amazon US -6.40 + TikTok US 0.00 = -10.32",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -1955.56,
+            "formula": "Amazon UK -366.67 + Amazon US -977.78 + TikTok US -611.11 = -1,955.56",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -480.0,
+            "formula": "Amazon UK -90.00 + Amazon US -240.00 + TikTok US -150.00 = -480.00",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -78.22,
+            "formula": "Amazon UK -14.67 + Amazon US -39.11 + TikTok US -24.44 = -78.22",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 6998.13,
+            "formula": "Amazon UK 1,667.08 + Amazon US 3,698.15 + TikTok US 1,632.89 = 6,998.13（分项各自四舍五入，差 0.01 为舍入差）",
+            "sources": [
+              "平台线 QM-HOOK-05|amazon|UK",
+              "平台线 QM-HOOK-05|amazon|US",
+              "平台线 QM-HOOK-05|tiktok|US"
+            ]
+          }
+        ],
+        "profitable_lines": [
+          "amazon|UK",
+          "amazon|US",
+          "tiktok|US"
+        ],
+        "looks_profitable_but_loses": false
+      },
+      {
+        "sku": "QM-LAMP-01",
+        "lines": [
+          "QM-LAMP-01|amazon|US",
+          "QM-LAMP-01|tiktok|US"
+        ],
+        "metrics": {
+          "revenue": 42987.0,
+          "platform_commission": 4018.89,
+          "affiliate_commission": 5398.2,
+          "fulfillment": 8630.0,
+          "advertising": 4600.0,
+          "return_loss": 5255.49,
+          "storage": 45.2,
+          "purchase": 13104.0,
+          "first_leg": 2246.4,
+          "duty": 3276.0,
+          "net_profit": -3587.18,
+          "units": 1300.0,
+          "ad_sales": 22800.0,
+          "net_margin": -0.0834,
+          "unit_net": -2.76,
+          "acos": 0.2018,
+          "tacos": 0.107,
+          "breakeven_acos": 0.0246
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 42987.0,
+            "formula": "Amazon US 15,996.00 + TikTok US 26,991.00 = 42,987.00",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -4018.89,
+            "formula": "Amazon US -2,399.40 + TikTok US -1,619.48 = -4,018.89（分项各自四舍五入，差 0.01 为舍入差）",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -5398.2,
+            "formula": "Amazon US 0.00 + TikTok US -5,398.20 = -5,398.20",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -8630.0,
+            "formula": "Amazon US -2,780.00 + TikTok US -5,850.00 = -8,630.00",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -4600.0,
+            "formula": "Amazon US -1,600.00 + TikTok US -3,000.00 = -4,600.00",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -5255.49,
+            "formula": "Amazon US -639.84 + TikTok US -4,615.65 = -5,255.49",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -45.2,
+            "formula": "Amazon US -45.20 + TikTok US 0.00 = -45.20",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -13104.0,
+            "formula": "Amazon US -4,074.00 + TikTok US -9,030.00 = -13,104.00",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -2246.4,
+            "formula": "Amazon US -698.40 + TikTok US -1,548.00 = -2,246.40",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -3276.0,
+            "formula": "Amazon US -1,018.50 + TikTok US -2,257.50 = -3,276.00",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -3587.18,
+            "formula": "Amazon US 2,740.66 + TikTok US -6,327.83 = -3,587.18（分项各自四舍五入，差 0.01 为舍入差）",
+            "sources": [
+              "平台线 QM-LAMP-01|amazon|US",
+              "平台线 QM-LAMP-01|tiktok|US"
+            ]
+          }
+        ],
+        "profitable_lines": [
+          "amazon|US"
+        ],
+        "looks_profitable_but_loses": true
+      },
+      {
+        "sku": "QM-MAT-03",
+        "lines": [
+          "QM-MAT-03|tiktok|US"
+        ],
+        "metrics": {
+          "revenue": 24990.0,
+          "platform_commission": 1499.4,
+          "affiliate_commission": 7497.0,
+          "fulfillment": 5000.0,
+          "advertising": 800.0,
+          "return_loss": 1439.5,
+          "storage": 0.0,
+          "purchase": 7200.28,
+          "first_leg": 1470.0,
+          "duty": 432.02,
+          "net_profit": -348.19,
+          "units": 1000.0,
+          "ad_sales": 6000.0,
+          "net_margin": -0.0139,
+          "unit_net": -0.35,
+          "acos": 0.1333,
+          "tacos": 0.032,
+          "breakeven_acos": 0.0181
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 24990.0,
+            "formula": "TikTok US 24,990.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -1499.4,
+            "formula": "TikTok US -1,499.40",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": -7497.0,
+            "formula": "TikTok US -7,497.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -5000.0,
+            "formula": "TikTok US -5,000.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -800.0,
+            "formula": "TikTok US -800.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -1439.5,
+            "formula": "TikTok US -1,439.50",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": 0.0,
+            "formula": "TikTok US 0.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -7200.28,
+            "formula": "TikTok US -7,200.28",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -1470.0,
+            "formula": "TikTok US -1,470.00",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -432.02,
+            "formula": "TikTok US -432.02",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -348.19,
+            "formula": "TikTok US -348.19",
+            "sources": [
+              "平台线 QM-MAT-03|tiktok|US"
+            ]
+          }
+        ],
+        "profitable_lines": [],
+        "looks_profitable_but_loses": false
+      },
+      {
+        "sku": "QM-RACK-02",
+        "lines": [
+          "QM-RACK-02|amazon|US"
+        ],
+        "metrics": {
+          "revenue": 17495.0,
+          "platform_commission": 2624.25,
+          "affiliate_commission": 0.0,
+          "fulfillment": 4900.0,
+          "advertising": 1500.0,
+          "return_loss": 524.85,
+          "storage": 38.6,
+          "purchase": 4102.29,
+          "first_leg": 776.0,
+          "duty": 164.09,
+          "net_profit": 2864.92,
+          "units": 500.0,
+          "ad_sales": 7500.0,
+          "net_margin": 0.1638,
+          "unit_net": 5.73,
+          "acos": 0.2,
+          "tacos": 0.0857,
+          "breakeven_acos": 0.2517
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 17495.0,
+            "formula": "Amazon US 17,495.00",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -2624.25,
+            "formula": "Amazon US -2,624.25",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -4900.0,
+            "formula": "Amazon US -4,900.00",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": -1500.0,
+            "formula": "Amazon US -1,500.00",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": -524.85,
+            "formula": "Amazon US -524.85",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -38.6,
+            "formula": "Amazon US -38.60",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -4102.29,
+            "formula": "Amazon US -4,102.29",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -776.0,
+            "formula": "Amazon US -776.00",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -164.09,
+            "formula": "Amazon US -164.09",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": 2864.92,
+            "formula": "Amazon US 2,864.92",
+            "sources": [
+              "平台线 QM-RACK-02|amazon|US"
+            ]
+          }
+        ],
+        "profitable_lines": [
+          "amazon|US"
+        ],
+        "looks_profitable_but_loses": false
+      },
+      {
+        "sku": "QM-TRAY-06",
+        "lines": [
+          "QM-TRAY-06|amazon|US"
+        ],
+        "metrics": {
+          "revenue": 919.6,
+          "platform_commission": 137.94,
+          "affiliate_commission": 0.0,
+          "fulfillment": 234.0,
+          "advertising": 0.0,
+          "return_loss": 0.0,
+          "storage": 380.5,
+          "purchase": 233.33,
+          "first_leg": 56.0,
+          "duty": 9.33,
+          "net_profit": -131.51,
+          "units": 40.0,
+          "ad_sales": 0.0,
+          "net_margin": -0.143,
+          "unit_net": -3.29,
+          "acos": null,
+          "tacos": 0.0,
+          "breakeven_acos": 0.2708
+        },
+        "waterfall": [
+          {
+            "step": "revenue",
+            "name": "收入",
+            "amount": 919.6,
+            "formula": "Amazon US 919.60",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "platform_commission",
+            "name": "平台佣金",
+            "amount": -137.94,
+            "formula": "Amazon US -137.94",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "affiliate_commission",
+            "name": "达人佣金",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "fulfillment",
+            "name": "配送费",
+            "amount": -234.0,
+            "formula": "Amazon US -234.00",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "advertising",
+            "name": "广告",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "return_loss",
+            "name": "退货损失",
+            "amount": 0.0,
+            "formula": "Amazon US 0.00",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "storage",
+            "name": "仓储",
+            "amount": -380.5,
+            "formula": "Amazon US -380.50",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "purchase",
+            "name": "采购成本",
+            "amount": -233.33,
+            "formula": "Amazon US -233.33",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "first_leg",
+            "name": "头程",
+            "amount": -56.0,
+            "formula": "Amazon US -56.00",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "duty",
+            "name": "关税",
+            "amount": -9.33,
+            "formula": "Amazon US -9.33",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          },
+          {
+            "step": "net_profit",
+            "name": "净利润",
+            "amount": -131.51,
+            "formula": "Amazon US -131.51",
+            "sources": [
+              "平台线 QM-TRAY-06|amazon|US"
+            ]
+          }
+        ],
+        "profitable_lines": [],
+        "looks_profitable_but_loses": false
+      }
+    ],
+    "totals": {
+      "revenue": 124892.52,
+      "net_profit": 3487.77,
+      "loss_skus": 4,
+      "sku_count": 7,
+      "line_count": 10,
+      "quarantined_rows": 4,
+      "quarantined_revenue": 2198.9,
+      "net_margin": 0.0279
+    },
+    "quarantine": [
+      {
+        "file": "amazon_orders.csv",
+        "row": 31,
+        "sku": "QM-DESK-08",
+        "reason": "missing_cost",
+        "detail": "SKU「QM-DESK-08」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+        "candidate": "",
+        "amount_usd": 699.8
+      },
+      {
+        "file": "tiktok_orders.csv",
+        "row": 15,
+        "sku": "qm-cup-07",
+        "reason": "sku_case_mismatch",
+        "detail": "SKU「qm-cup-07」与 ERP 里的「QM-CUP-07」只差大小写或空格，未自动合并",
+        "candidate": "QM-CUP-07",
+        "amount_usd": 449.7
+      },
+      {
+        "file": "tiktok_orders.csv",
+        "row": 16,
+        "sku": "qm-cup-07",
+        "reason": "sku_case_mismatch",
+        "detail": "SKU「qm-cup-07」与 ERP 里的「QM-CUP-07」只差大小写或空格，未自动合并",
+        "candidate": "QM-CUP-07",
+        "amount_usd": 449.7
+      },
+      {
+        "file": "tiktok_orders.csv",
+        "row": 17,
+        "sku": "QM-FAN-09",
+        "reason": "missing_cost",
+        "detail": "SKU「QM-FAN-09」在 erp_cost.csv 里找不到采购成本，无法核算利润",
+        "candidate": "",
+        "amount_usd": 599.7
+      }
+    ],
+    "merge_candidates": [
+      {
+        "raw_sku": "qm-cup-07",
+        "candidate": "QM-CUP-07",
+        "rows": [
+          "tiktok_orders.csv 行15",
+          "tiktok_orders.csv 行16"
+        ],
+        "units": 60.0,
+        "revenue_usd": 899.4
+      }
+    ],
+    "steps": [
+      {
+        "step": "revenue",
+        "name": "收入"
+      },
+      {
+        "step": "platform_commission",
+        "name": "平台佣金"
+      },
+      {
+        "step": "affiliate_commission",
+        "name": "达人佣金"
+      },
+      {
+        "step": "fulfillment",
+        "name": "配送费"
+      },
+      {
+        "step": "advertising",
+        "name": "广告"
+      },
+      {
+        "step": "return_loss",
+        "name": "退货损失"
+      },
+      {
+        "step": "storage",
+        "name": "仓储"
+      },
+      {
+        "step": "purchase",
+        "name": "采购成本"
+      },
+      {
+        "step": "first_leg",
+        "name": "头程"
+      },
+      {
+        "step": "duty",
+        "name": "关税"
+      },
+      {
+        "step": "net_profit",
+        "name": "净利润"
+      }
+    ]
+  },
+  "flags": [
+    {
+      "level": "high",
+      "type": "missing_cost",
+      "detail": "2 行找不到采购成本（QM-DESK-08、QM-FAN-09），涉及收入 1,299.50 USD 未计入利润",
+      "action": "在 ERP 补录成本后重跑；补录前这部分利润视为未知，不按 0 也不按均值估"
+    },
+    {
+      "level": "high",
+      "type": "sku_case_mismatch",
+      "detail": "2 行 SKU 编码与 ERP 只差大小写：qm-cup-07 ≈ QM-CUP-07",
+      "action": "人工确认是否同一商品；确认前不并入任何 SKU 的利润"
+    },
+    {
+      "level": "low",
+      "type": "fba_tier_table_us_only",
+      "detail": "FBA 尺寸分段表只有 US 站示例，非 US 站不做多收费核对",
+      "action": "接入对应站点分段表后再核"
+    },
+    {
+      "level": "high",
+      "type": "looks_profitable_but_loses",
+      "detail": "QM-LAMP-01 单平台净利为正、合并后为负",
+      "action": "看诊断结果与建议动作"
+    }
+  ],
+  "need_human_review": true,
+  "sources": [
+    {
+      "ref": "amazon_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_fees.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "amazon_storage.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_orders.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "tiktok_ads.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "returns.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "erp_cost.csv",
+      "as_of": "2026-11"
+    },
+    {
+      "ref": "fx.csv",
+      "as_of": "2026-11"
+    }
+  ],
+  "assumptions": [
+    "金额统一折算为 USD，汇率取 fx.csv（1 USD = per_usd 本币）",
+    "可二次销售的退货回库，不计采购/头程/关税；不可二次销售的计入成本（报废）",
+    "退货时平台佣金不退回（保守口径，示例假设）",
+    "关税按（采购单价 + 包材）× 关税率计，示例假设，非报关价",
+    "TikTok 渠道无 FBA 仓储费，仓储只计 Amazon",
+    "保本 ACoS = 不含广告与仓储的边际贡献 / 收入；边际保本价同口径"
+  ],
+  "audit": {
+    "snapshot_at": "2026-11-30T23:59:59+00:00",
+    "formula": "pnl_formula.py"
+  }
+}
